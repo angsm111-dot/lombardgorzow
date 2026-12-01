@@ -1,0 +1,141 @@
+:root {
+  --aura-surface: #1c1734;
+  --aura-surface-soft: #17132d;
+  --aura-text: #f4f0fc;
+  --aura-muted: #c6bcd8;
+  --aura-accent: #c1a5e8;
+  --aura-line: #ad8fc33d;
+  --aura-gold: #dfc48a;
+  --aura-photo-bg: #e9e0d2;
+}
+body { padding-bottom: 66px; }
+.site-nav { gap: 25px; }
+.brand-descriptor {
+  display: block; font: 600 8px/1.4 Manrope, sans-serif;
+  letter-spacing: .16em; margin-top: 8px; color: var(--aura-muted);
+}
+.nav-links { font-size: 12px; gap: 24px; white-space: nowrap; }
+.aura-hero-copy .eyebrow { font-size: 10px; }
+.aura-intro { font-size: 14px; max-width: 455px; }
+.aura-actions .btn { font-size: 13px; }
+.aura-actions .text-link { font-size: 12px; }
+.aura-hero-address { font-size: 9px; }
+.aura-hero-address > span { font-size: 12px; }
+.aura-service-line .wrap { font-size: 10px; }
+.gold-section { padding-block: 95px; }
+.gold-section .eyebrow, .process-section .eyebrow,
+.reviews-section .eyebrow, .aura-faq .eyebrow { color: var(--aura-muted); font-size: 10px; }
+.gold-section .section-head > div > .eyebrow,
+.process-section .section-head > div > .eyebrow { margin-bottom: 23px; }
+.gold-section h2, .process-section h2, .reviews-section h2, .aura-faq h2 {
+  font: 600 clamp(44px,4.4vw,65px)/1.04 Space, sans-serif;
+  letter-spacing: -.055em; color: var(--aura-text);
+}
+.gold-section h2 span, .process-section h2 span,
+.reviews-section h2 span, .aura-faq h2 span { color: var(--aura-accent); }
+.gold-section .section-head > p, .process-section .section-head > p {
+  color: var(--aura-muted); max-width: 340px; font-size: 13px; line-height: 1.9;
+}
+.gold-category-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; }
+.gold-photo { display: block; position: relative; height: 300px; overflow: hidden; background: var(--aura-photo-bg); }
+.gold-photo img { width: 100%; height: 100%; transition: transform .6s; }
+.coin-photo img { transform: scale(1.7); transform-origin: 87% 82%; }
+.bar-photo img { transform: scale(1.45); transform-origin: 83% 48%; }
+.jewelry-photo img { transform: scale(1.5); transform-origin: 43% 23%; }
+.coin-photo:hover img { transform: scale(1.8); }
+.bar-photo:hover img { transform: scale(1.55); }
+.jewelry-photo:hover img { transform: scale(1.6); }
+.gold-photo-link {
+  position: absolute; bottom: 15px; right: 15px; display: inline-flex; align-items: center;
+  gap: 14px; color: #493550; background: #fffaf2ed;
+  backdrop-filter: blur(14px); border: 1px solid #e2d0ae;
+  font-size: 11px; padding: 10px 14px;
+}
+.gold-category-copy { padding-top: 23px; }
+.gold-category-copy > .eyebrow { font-size: 9px; }
+.gold-category h3 { font: 600 30px/1.15 Space,sans-serif; letter-spacing: -.04em; margin-block: 12px; color: var(--aura-text); }
+.gold-category-copy > p:last-child { font-size: 13px; line-height: 1.85; color: var(--aura-muted); max-width: 360px; }
+.gold-section-foot { border-top: 1px solid var(--aura-line); margin-top: 38px; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+.gold-section-foot > p { font-size: 12px; color: var(--aura-muted); }
+.gold-section-foot .text-link { font-size: 12px; }
+.aura-offer .section-head h2 { font-size: clamp(42px,4.4vw,65px); }
+.aura-offer .eyebrow { font-size: 10px; }
+.aura-offer .section-head > p, .aura-card p { font-size: 13px; }
+.aura-card-top { font-size: 10px; }
+.market-link { margin-top: 28px; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; gap: 25px; border: 1px solid #bcadcb77; color: #594573; background: #e8e0f244; font-size: 12px; }
+.market-link strong { font-weight: 600; display: block; margin-top: 3px; }
+.market-link > svg { width: 24px; height: 24px; }
+.aura-calc-copy .eyebrow { font-size: 10px; }
+.aura-calc-copy > p:last-of-type { font-size: 14px; }
+.calc-heading .eyebrow { font-size: 10px; }
+.calc-fields label { font-size: 12px; }
+.aura-calculator output > span, .aura-calculator output small { font-size: 12px; }
+.calc-note { font-size: 11px; }
+.process-section { background: var(--aura-surface-soft); border-block: 1px solid var(--aura-line); padding-block: 75px; }
+.process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 55px; }
+.process-grid > article { padding-top: 25px; border-top: 1px solid var(--aura-line); }
+.process-grid > article > span { font: 400 45px/1 Cormorant,serif; color: var(--aura-gold); }
+.process-grid h3 { font: 600 26px/1.1 Space,sans-serif; letter-spacing: -.04em; color: var(--aura-text); margin-block: 22px 16px; }
+.process-grid p { font-size: 13px; line-height: 1.9; color: var(--aura-muted); max-width: 350px; }
+.reviews-section { display: grid; grid-template-columns: 1.1fr 1fr; gap: 100px; align-items: center; padding-block: 100px; }
+.reviews-copy h2 { margin-top: 25px; }
+.reviews-copy > p:last-of-type { color: var(--aura-muted); font-size: 14px; line-height: 1.9; max-width: 380px; margin-top: 25px; }
+.reviews-copy > .text-link { font-size: 12px; margin-top: 25px; }
+.google-card { padding: 34px; border: 1px solid #c9ad76; background: linear-gradient(125deg,#eee7f7,#e0f0eb); color: #483452; box-shadow: 9px 9px 0 #baa17218; }
+.google-word { display: flex; font: 600 38px/1 Space,sans-serif; letter-spacing: -.06em; margin-bottom: 30px; }
+.google-word > span:nth-child(1), .google-word > span:nth-child(4) { color: #306bc9; }
+.google-word > span:nth-child(2), .google-word > span:nth-child(6) { color: #c64632; }
+.google-word > span:nth-child(3) { color: #9d6d00; }
+.google-word > span:nth-child(5) { color: #2b8452; }
+.google-card > .eyebrow { font-size: 9px; color: #655073; }
+.google-card h3 { font: 600 37px/1.06 Space,sans-serif; letter-spacing: -.05em; margin-block: 20px; }
+.google-card > p:last-of-type { color: #655073; font-size: 13px; line-height: 1.9; max-width: 350px; }
+.google-card .btn { margin-top: 25px; background: #fffaf2; border-color: #d2bb8e; font-size: 12px; }
+.google-address { display: block; font-size: 10px; color: #655073; margin-top: 22px; }
+.aura-faq { display: grid; grid-template-columns: 1fr 1.2fr; gap: 90px; padding-block: 0 85px; }
+.aura-faq h2 { margin-top: 24px; font-size: 50px; }
+.aura-faq summary { font: 600 19px/1.3 Space,sans-serif; color: var(--aura-text); }
+.aura-faq details { border-color: var(--aura-line); }
+.aura-faq details p { font-size: 13px; opacity: 1; color: var(--aura-muted); }
+.contact-block .eyebrow { font-size: 10px; }
+.contact-block > div > p:last-child, .contact-hours { font-size: 13px; }
+.contact-links a { font-size: 15px; }
+.theme-preview { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; min-height: 56px; padding: 9px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 11px; color: #49305e; background: #f8f4fdef; border-top: 1px solid #bba3cd70; backdrop-filter: blur(16px); }
+.theme-preview > a:first-child { font-weight: 600; letter-spacing: .04em; }
+.theme-preview > a:first-child span { font-weight: 400; letter-spacing: 0; opacity: .8; }
+.theme-preview > div { display: flex; gap: 5px; }
+.theme-preview > div > a { border: 1px solid #bba3cd70; padding: 7px 20px; }
+.theme-preview a[aria-current=page] { background: #6f5387; color: #fff; border-color: #6f5387; }
+.theme-preview > a:last-child { font-size: 22px; }
+body.is-embedded { padding-bottom: 0; }
+.is-embedded .theme-preview { display: none; }
+@media(min-width:1600px){.gold-photo{height:340px}}
+@media(max-width:1100px){
+  .nav-links{gap:17px;font-size:11px}.site-nav{gap:20px}
+  .gold-section,.reviews-section{padding-block:75px}.gold-photo{height:245px}
+  .gold-category-grid{gap:20px}.gold-category h3{font-size:27px}
+  .process-grid{gap:30px}.reviews-section{gap:50px}.google-card{padding:27px}
+  .aura-faq{gap:45px}.aura-faq h2{font-size:44px}
+}
+@media(max-width:1000px){.nav-links{display:none}.mobile-menu{display:block}.site-nav .phone{display:none}}
+@media(max-width:700px){
+  .brand-descriptor{font-size:7px;margin-top:6px}.aura-hero-copy .eyebrow{font-size:8px}
+  .aura-hero .aura-intro{font-size:14px}.aura-service-line .wrap{font-size:8px}
+  .gold-section{padding-block:55px}.gold-section h2,.process-section h2,.reviews-section h2{font-size:44px}
+  .gold-section .section-head>p,.process-section .section-head>p{margin-top:24px;font-size:13px}
+  .gold-category-grid{display:block}.gold-category{margin-top:30px}.gold-photo{height:290px}
+  .gold-category h3{font-size:30px}.gold-category-copy{padding-top:20px}
+  .gold-category-copy>p:last-child{font-size:13px}.gold-section-foot{display:block;margin-top:30px}
+  .gold-section-foot .text-link{margin-top:18px}.gold-photo-link{font-size:11px}
+  .aura-offer .section-head h2{font-size:42px}.market-link{padding:19px;align-items:start;font-size:11px}
+  .market-link strong{margin-top:7px}.market-link>svg{width:21px;height:21px;flex-shrink:0}
+  .calc-fields label{font-size:11px}.process-section{padding-block:50px}.process-grid{display:block}
+  .process-grid>article{margin-top:30px;padding-top:22px}.process-grid>article>span{font-size:36px}
+  .process-grid h3{font-size:27px;margin-top:18px}.reviews-section{display:block;padding-block:55px}
+  .google-card{margin-top:35px;padding:24px}.google-card h3{font-size:33px}
+  .google-card>.eyebrow{font-size:8px}.google-card .btn{font-size:11px;padding-inline:17px;gap:20px}
+  .google-word{font-size:35px}.aura-faq{display:block;padding-bottom:55px}.aura-faq h2{font-size:43px}
+  .aura-faq .faq{margin-top:30px}.aura-faq summary{font-size:19px}
+  .theme-preview{padding-inline:15px;font-size:10px;gap:12px}.theme-preview>div>a{padding:7px 13px}
+  .theme-preview>a:first-child span{display:none}
+}

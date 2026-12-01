@@ -1,0 +1,14 @@
+:root {
+  --aura-surface: #f9f5fd;
+  --aura-surface-soft: #f0eaf7;
+  --aura-text: #39294d;
+  --aura-muted: #655073;
+  --aura-accent: #795595;
+  --aura-line: #bfa2d044;
+  --aura-gold: #98722e;
+}
+.gold-section { background: #f7f2fc; }
+.process-section { background: linear-gradient(110deg,#f0e8f8,#edf4f0); }
+.brand-descriptor { color: #655073; }
+.google-card { background: linear-gradient(125deg,#f2e9fb,#e5f3ed); box-shadow: 9px 9px 0 #b99d6d14; }
+.market-link { background: #eee5f63b; }

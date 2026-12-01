@@ -37,6 +37,11 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - name: Verify AURA comparison and every public file
+        env:
+          AURA_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/verify-aura-preview.py public/aura "${AURA_URL%/}/aura/"
       - name: Verify public pages
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}

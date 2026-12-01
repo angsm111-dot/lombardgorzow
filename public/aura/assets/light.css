@@ -1,0 +1,192 @@
+/* AURA 02 — pearl lavender, sea glass and champagne gold.
+   Keep the original composition; change the entire page to a light palette. */
+body {
+  background: #f7f4fc;
+  color: #352848;
+  --menu-bg: #fffaff;
+  --menu-fg: #493260;
+}
+
+::selection { background: #ddc9ef; color: #352848; }
+
+.site-nav { border-bottom-color: #bca5cf50; }
+.aura-logo {
+  background-image: linear-gradient(135deg, #8d641f, #c19543 48%, #916321);
+}
+.brand-period { color: #347f76; }
+.nav-links { color: #5d476f; font-size: 13px; }
+.phone {
+  color: #503963;
+  background: #ffffff91;
+  border-color: #b49acb8c;
+  font-size: 12px;
+}
+.mobile-menu summary { color: #503963; background: #ffffff91; }
+.mobile-menu nav { box-shadow: 0 15px 40px #62437e20; }
+
+.aura-hero:before {
+  background:
+    radial-gradient(ellipse at 92% 14%, #b1e8dcbb, transparent 56%),
+    radial-gradient(ellipse at 51% 89%, #cfadefba, transparent 61%),
+    linear-gradient(125deg, #fcfaff 5%, #f0e8fa 72%, #e2f1ec);
+}
+.orb-a {
+  background: radial-gradient(ellipse, #82d5c780, #baece363 34%, transparent 68%);
+}
+.orb-b {
+  background: radial-gradient(ellipse, #b48ade88, #d3b8ee70 40%, transparent 70%);
+}
+.aura-hero-copy .eyebrow { color: #645071; font-size: 10px; }
+.aura-dot { background: #347c70; box-shadow: 0 0 12px #5db39c55; }
+.aura-hero h1 { color: #39294d; }
+.aura-hero h1 > span {
+  background-image: linear-gradient(105deg, #176b65, #53639e 38%, #794a9e 78%, #8551a6);
+}
+.aura-intro { color: #5c4c70; font-size: 14px; }
+.aura-actions .btn {
+  color: #274f48;
+  background: linear-gradient(110deg, #d2f4e8, #b9e6da);
+  border: 1px solid #88c7b5;
+  font-size: 13px;
+}
+.aura-actions .text-link {
+  color: #563e72;
+  border-bottom-color: #9075ae80;
+  font-size: 12px;
+}
+.aura-hero-address { color: #695479; font-size: 9px; }
+.aura-hero-address > span { color: #59416c; font-size: 12px; }
+
+.aura-mirror-frame {
+  box-shadow: 12px 19px 0 #8c639b13, 0 12px 65px #a582c535;
+}
+.aura-mirror-frame figure { background: #eee5ed; }
+.aura-mirror-frame img { filter: saturate(.78); }
+.aura-photo-shade {
+  background: linear-gradient(180deg, #e5dbf416, transparent 36%, #f3e9e1c9);
+}
+.aura-mirror-frame figcaption {
+  color: #493450;
+  background: #fffaf0ed;
+  border: 1px solid #d4ba876b;
+  backdrop-filter: blur(12px);
+  left: 20px;
+  right: 20px;
+  padding: 14px 18px;
+}
+.aura-mirror-frame figcaption > span { font-size: 9px; }
+.aura-mirror-frame figcaption strong { font-size: 34px; }
+.aura-halo { border-color: #a17bb657; }
+.halo-two { border-color: #5b9d8e5e; }
+.aura-glass {
+  color: #4b375d;
+  background: linear-gradient(110deg, #fffaffed, #e6f4edf0);
+  border-color: #fffaf2e6;
+  box-shadow: 0 12px 35px #785d9520;
+  font-size: 11px;
+}
+.glass-top { background: linear-gradient(120deg, #eee4faed, #e0f1eaf2); }
+.glass-star { color: #986e26; }
+.glass-bottom { background: linear-gradient(110deg, #f7edfbf2, #dbf0e8f2); }
+.glass-bottom > span:last-child { color: #346f66; }
+.glass-ring { border-color: #aa8038; box-shadow: 3px 3px 0 #c9a35c40; }
+.aura-art-caption { color: #685079; font-size: 9px; }
+
+.aura-service-line {
+  background: #eee7f5;
+  border-block-color: #c5b1d64d;
+}
+.aura-service-line .wrap { color: #604b73; font-size: 10px; }
+.aura-service-line span:nth-child(even) { color: #9c7331; }
+
+.aura-offer { background: #fdfaff; color: #39294d; }
+.aura-offer .eyebrow { color: #695077; font-size: 10px; }
+.aura-offer h2 > span { color: #795595; }
+.aura-offer .section-head > p { color: #655073; font-size: 13px; }
+.aura-card {
+  background: #f9f5fd;
+  border-color: #e4d8ef;
+  box-shadow: 0 4px 22px #78568e06;
+}
+.aura-card:hover { box-shadow: 0 18px 40px #78568e18; }
+.aura-card-top { font-size: 10px; }
+.aura-card h3 { color: #39294d; }
+.aura-card p { color: #655073; font-size: 13px; }
+.aura-card-icon { color: #79539b; }
+.aura-card-loan .aura-card-icon { color: #347a6c; }
+.aura-card-rings .aura-card-icon { color: #946d2f; }
+
+.aura-calc-copy .eyebrow { color: #685077; font-size: 10px; }
+.aura-calc-copy h2 > span { color: #795595; }
+.aura-calc-copy > p:last-of-type { color: #655073; font-size: 14px; }
+.aura-calc-copy .text-link { color: #59406f; font-size: 12px; }
+.aura-calculator {
+  color: #39294d;
+  background: linear-gradient(135deg, #f0e6fa, #e5f3ed);
+  border-color: #bfa064;
+  box-shadow: 8px 8px 0 #b99d6d1c, 0 18px 50px #9e83b111;
+}
+.calc-heading .eyebrow { font-size: 10px; }
+.calc-heading > span:last-child { color: #946d2f; }
+.calc-fields label { color: #624a74; font-size: 12px; }
+.calc-fields input, .calc-fields select {
+  color: #49315e;
+  background: #fffdfd;
+  border-color: #bfa8d0;
+  font-size: 15px;
+}
+.aura-calculator output > span,
+.aura-calculator output small { color: #5e4b71; font-size: 12px; }
+.aura-calculator output strong { color: #28685b; }
+.calc-note { color: #655073; font-size: 11px; }
+.aura-calculator .btn {
+  color: #2b5148;
+  background: #c8ecdf;
+  border-color: #87b9a6;
+  font-size: 13px;
+}
+
+.aura-note { border-block-color: #b59ac44d; }
+.aura-note > span { color: #a37c34; }
+.aura-note h2 em { color: #7b539b; }
+.aura-note .text-link { color: #59406f; font-size: 12px; }
+.contact-section {
+  background: linear-gradient(115deg, #f1e8fa, #ece5f6 56%, #dcefe7);
+}
+.contact-block h2 { color: #49325e; }
+.contact-block .eyebrow { color: #685077; font-size: 10px; }
+.contact-block > div > p:last-child,
+.contact-hours { color: #655073; font-size: 13px; }
+.contact-links a { color: #513b64; font-size: 15px; }
+.site-footer { color: #685077; border-top-color: #b59ac44d; font-size: 11px; }
+
+@media (max-width: 1100px) {
+  .aura-hero-copy .eyebrow { font-size: 9px; letter-spacing: .08em; }
+  .aura-glass { font-size: 10px; }
+  .aura-mirror-frame figcaption strong { font-size: 30px; }
+  .calc-fields input, .calc-fields select { font-size: 14px; }
+}
+
+@media (max-width: 700px) {
+  .aura-hero-copy .eyebrow { font-size: 8px; }
+  .aura-intro { font-size: 14px; }
+  .aura-actions { gap: 20px; }
+  .aura-actions .btn { font-size: 13px; }
+  .aura-actions .text-link { font-size: 12px; }
+  .aura-hero-address { font-size: 9px; }
+  .aura-hero-address > span { font-size: 12px; }
+  .aura-mirror-frame figcaption { left: 12px; right: 12px; padding: 12px; }
+  .aura-mirror-frame figcaption > span { font-size: 7px; letter-spacing: .1em; }
+  .aura-mirror-frame figcaption strong { font-size: 28px; }
+  .glass-top { font-size: 9px; }
+  .glass-bottom { font-size: 10px; gap: 10px; }
+  .aura-art-caption { font-size: 7px; letter-spacing: .12em; }
+  .aura-service-line .wrap { font-size: 8px; letter-spacing: .07em; }
+  .aura-offer .section-head > p, .aura-card p { font-size: 13px; }
+  .aura-card-top { font-size: 10px; }
+  .calc-fields { gap: 10px; }
+  .calc-fields label { font-size: 11px; }
+  .calc-fields input, .calc-fields select { font-size: 13px; padding-inline: 8px; }
+  .aura-calculator output > span, .aura-calculator output small { font-size: 12px; }
+  .contact-block > div > p:last-child, .contact-hours { font-size: 13px; }
+}

@@ -257,3 +257,12 @@ Przeszukano oficjalny ThemeForest.net i otwarto karty Bulkit, Nosic, City Listin
 - https://themeforest.net/item/landrick-responsive-saas-and-software-template/24438577
 
 Ponownie sprawdzono pięć szerokości, interakcje, dialogi, schowek i wyszukiwarkę; dodatkowo zweryfikowano cztery prawdziwe linki w telefonie wersji 48. Podgląd wizualny zestawienia: `/tmp/themeforest-five-overview.jpg`; poszczególne zrzuty: `/tmp/sezam-studio-{44..48}-{390,1440}.png`.
+
+
+## Podgląd AURA — osiem projektów
+
+`public/aura/` to niezależny statyczny podgląd strony Lombard SEZAM z projektu `gorzowlombard`, przygotowany 1 grudnia 2026. Strona główna porównania pozwala przełączać AURĘ, AURĘ+, Aurevię, Indygo z gradientami, Perłę, Minerał, Jedwab i ciemną AURĘ. Każdy projekt ma 18 osobnych dokumentów HTML.
+
+GitHub Pages publikuje go w podkatalogu `/lombardgorzow/aura/`. Po wdrożeniu workflow sprawdza bez logowania prawidłowe wydanie i sumy kontrolne wszystkich publicznych dokumentów, stylów, skryptów i zdjęć. Bez PHP i serwerowej autoryzacji OLX: katalog jest datowaną kopią ze źródła SEZAMU. Cennik korzysta z istniejącego publicznego API; błąd lub nieaktualne dane ukrywają ceny.
+
+Eksport powstaje w repozytorium projektu poleceniem `python3 scripts/build_preview_gallery.py --base-path /lombardgorzow/aura/ --output release/github-gallery/lombardgorzow/aura`. Do tego repozytorium kopiowane są wyłącznie wygenerowane pliki z tego katalogu.

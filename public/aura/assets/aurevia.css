@@ -1,0 +1,84 @@
+/* Palette reference: angsm111-dot/aurevia-metale @ 3c19a9e68bfe.
+   app/globals.css, app/new-site.css and app/v7.css. No business data imported. */
+:root[data-theme=light][data-design=aurevia]{
+  --aura-canvas:#fbfbfa;--aura-ink:#16223a;--aura-muted:#697487;
+  --v-paper:#fff;--v-ink:#16223a;--v-muted:#697487;--v-line:#e3e6ea;
+  --v-accent:#315dd9;--v-deep:#315dd9;--v-metal:#a67e32;--v-soft:#eef3ff;
+  --v-wash:linear-gradient(125deg,#eef3ff,#f7f9ff 60%,#fff8ed);
+  --v-gradient:linear-gradient(105deg,#2448b7,#315dd9 60%,#6483da);
+  --v-button:linear-gradient(110deg,#315dd9,#294fbe);
+  --v-foil:linear-gradient(135deg,#cf9f43,#f8e7bd 24%,#d5af62 48%,#fff6dd 66%,#cf9f43);
+  --v-title:Georgia,'Times New Roman',serif;--v-title-weight:400;--v-tracking:-.045em;
+}
+:root[data-theme=light][data-design=aurevia] .brand-period{color:#315dd9}
+:root[data-theme=light][data-design=aurevia] .brand-descriptor{color:#697487}
+:root[data-theme=light][data-design=aurevia] .aura-logo{color:#cf9f43}
+:root[data-theme=light][data-design=aurevia] .site-nav .nav-links a:hover{color:#315dd9}
+:root[data-theme=light][data-design=aurevia] .v4-hero.aura-hero{padding-block:58px 60px;background:linear-gradient(116deg,#fff 0 51%,#f2f6ff 51.1% 72%,#fff8ed 100%)}
+:root[data-theme=light][data-design=aurevia] .v4-hero:before{background:linear-gradient(145deg,transparent 58%,#ffffff66 73%,transparent 87%)}
+:root[data-theme=light][data-design=aurevia] .v4-hero-grid{grid-template-columns:1.13fr 1fr;gap:74px}
+:root[data-theme=light][data-design=aurevia] .v4-hero h1{font-size:clamp(57px,5.6vw,82px);line-height:1.07;font-weight:400;letter-spacing:-.05em}
+:root[data-theme=light][data-design=aurevia] .v4-hero h1>span{font-style:italic}
+:root[data-theme=light][data-design=aurevia] .v4-hero .v4-location{color:#315dd9;letter-spacing:.13em}
+:root[data-theme=light][data-design=aurevia] .v4-location>span{background:#315dd9;box-shadow:0 0 0 4px #eef3ff}
+:root[data-theme=light][data-design=aurevia] .v4-hero-intro{font-size:15px;line-height:1.85;max-width:430px}
+:root[data-theme=light][data-design=aurevia] .v4-hero .v4-primary{background:#315dd9;border-color:#315dd9;border-radius:8px;box-shadow:0 8px 22px #315dd918}
+:root[data-theme=light][data-design=aurevia] .v4-hero .v4-primary:hover{background:#244ab9;border-color:#244ab9}
+:root[data-theme=light][data-design=aurevia] .v4-hero .v4-secondary{border-radius:8px;border-color:#ccd4e1;color:#16223a}
+:root[data-theme=light][data-design=aurevia] .v4-hero-art{margin-right:15px;margin-left:10px}
+:root[data-theme=light][data-design=aurevia] .v4-gold-frame{padding:3px;transform:rotate(1deg);box-shadow:16px 18px 0 #e8eefb,0 20px 50px #2c3d5e0e}
+:root[data-theme=light][data-design=aurevia] .v4-gold-frame>figure{aspect-ratio:1/1.05}
+:root[data-theme=light][data-design=aurevia] .v4-gold-frame figcaption{background:linear-gradient(0deg,#fff8edf5,#fff8edd9 64%,transparent);color:#16223a}
+:root[data-theme=light][data-design=aurevia] .v4-metal-label{background:#fff;border:1px solid #dfe6f4;border-radius:8px;transform:none;right:-16px;box-shadow:0 8px 24px #2c3d5e0c}
+:root[data-theme=light][data-design=aurevia] .v4-metal-label>span{color:#315dd9}
+:root[data-theme=light][data-design=aurevia] .v4-metal-label>span+span{color:#697487}
+:root[data-theme=light][data-design=aurevia] .v4-visual-note{background:#fff;border:1px solid #dfe6f4;border-radius:8px;box-shadow:0 10px 24px #2c3d5e0a}
+:root[data-theme=light][data-design=aurevia] .v4-shortcuts{background:#fff}
+:root[data-theme=light][data-design=aurevia] .v4-directory-heading h2{font:400 44px/1.1 Georgia,serif;letter-spacing:-.04em}
+:root[data-theme=light][data-design=aurevia] .v4-route-card.home-route-card{border-radius:10px}
+:root[data-theme=light][data-design=aurevia] .v4-card-copy>h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;font-size:29px;line-height:1.13}
+:root[data-theme=light][data-design=aurevia] .v4-buy-card.home-route-card{background:linear-gradient(130deg,#fff,#eef3ff)}
+:root[data-theme=light][data-design=aurevia] .v4-sale-card.home-route-card{background:linear-gradient(145deg,#fff8ed,#fbf6eb)}
+:root[data-theme=light][data-design=aurevia] .v4-blog-card.home-route-card{background:linear-gradient(145deg,#f2f6ff,#fff)}
+:root[data-theme=light][data-design=aurevia] .v4-contact-card.home-route-card{background:linear-gradient(145deg,#fff8ed,#fff)}
+:root[data-theme=light][data-design=aurevia] .v4-loan-card.home-route-card{background:linear-gradient(135deg,#315dd9,#2448b7);border-color:#315dd9}
+:root[data-theme=light][data-design=aurevia] .v4-loan-card :is(.v4-card-kicker,.v4-card-arrow,.v4-card-copy>h3,.v4-loan-numbers strong,.v4-card-link){color:#fff}
+:root[data-theme=light][data-design=aurevia] .v4-loan-card :is(.v4-card-copy>p,.v4-loan-numbers>span){color:#e0e8ff}
+:root[data-theme=light][data-design=aurevia] .v4-loan-card :is(.v4-card-link,.v4-loan-numbers>span+span){border-color:#9bb2f1}
+:root[data-theme=light][data-design=aurevia] .v4-card-tags>span{background:#fff8ed;color:#9b732b;border-color:#e4d4b8}
+:root[data-theme=light][data-design=aurevia] .v4-card-tags>span+span{background:#eef3ff;color:#315dd9;border-color:#dbe4fa}
+:root[data-theme=light][data-design=aurevia] .page-hero{background:linear-gradient(120deg,#fff,#f2f6ff 68%,#fff8ed)}
+:root[data-theme=light][data-design=aurevia] .page-hero h1{font-size:clamp(50px,5.2vw,76px);line-height:1.08}
+:root[data-theme=light][data-design=aurevia] .page-hero h1>span{font-style:italic}
+:root[data-theme=light][data-design=aurevia] :is(.price-list-panel,.catalog-controls,.offer-card,.blog-card,.contact-card,.detail-card,.google-card,.buyback-form,.full-loan-calculator,.contact-map-frame){border-radius:10px}
+:root[data-theme=light][data-design=aurevia] :is(.buyback-form,.full-loan-calculator){background:#f5f8ff;border-color:#dbe4f4}
+:root[data-theme=light][data-design=aurevia] :is(.address-card,.hours-card){background:linear-gradient(135deg,#fff8ed,#fff);border-color:#e7dcc9}
+:root[data-theme=light][data-design=aurevia] .call-card{background:linear-gradient(135deg,#f2f6ff,#fff);border-color:#a9bced;border-top:3px solid #315dd9}
+:root[data-theme=light][data-design=aurevia] .contact-map-frame{background:linear-gradient(125deg,#eef3ff,#fff8ed);border-color:#d8e1f4}
+:root[data-theme=light][data-design=aurevia] .full-loan-calculator .loan-breakdown{background:linear-gradient(125deg,#315dd9,#2448b7);padding:22px;border:0;border-radius:8px}
+:root[data-theme=light][data-design=aurevia] .full-loan-calculator .loan-breakdown :is(.loan-result-lines>div,.loan-total-label){color:#e0e8ff}
+:root[data-theme=light][data-design=aurevia] .full-loan-calculator .loan-breakdown :is(.loan-result-lines strong,.loan-total){color:#fff}
+:root[data-theme=light][data-design=aurevia] .service-detail{border-radius:0}
+:root[data-theme=light][data-design=aurevia] :is(.blog-copy h2,.contact-card h2,.detail-card>h2,.service-detail h2,.rings-page h2){font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+:root[data-theme=light][data-design=aurevia] .page-contact-strip{background:linear-gradient(110deg,#eef3ff,#fff8ed)}
+:root[data-theme=light][data-design=aurevia] .full-footer{background:#fff;border-top:1px solid #e3e6ea}
+@media(max-width:1200px){
+  :root[data-theme=light][data-design=aurevia] .v4-hero-grid{gap:45px}
+  :root[data-theme=light][data-design=aurevia] .v4-hero h1{font-size:clamp(48px,5.4vw,65px)}
+}
+@media(max-width:900px){
+  :root[data-theme=light][data-design=aurevia] .v4-hero-grid{gap:30px}
+  :root[data-theme=light][data-design=aurevia] .v4-hero h1{font-size:clamp(40px,5.4vw,49px)}
+  :root[data-theme=light][data-design=aurevia] .v4-hero-intro{font-size:13px}
+}
+@media(max-width:700px){
+  :root[data-theme=light][data-design=aurevia] .v4-hero.aura-hero{padding-block:34px 38px;background:linear-gradient(145deg,#fff 12%,#f2f6ff 63%,#fff8ed)}
+  :root[data-theme=light][data-design=aurevia] .v4-hero h1{font-size:clamp(40px,11vw,70px);line-height:1.08}
+  :root[data-theme=light][data-design=aurevia] .v4-hero-intro{font-size:14px;line-height:1.85}
+  :root[data-theme=light][data-design=aurevia] .v4-gold-frame{box-shadow:9px 10px 0 #e8eefb}
+  :root[data-theme=light][data-design=aurevia] .v4-metal-label{right:-13px}
+  :root[data-theme=light][data-design=aurevia] .v4-directory-heading h2{font-size:33px}
+  :root[data-theme=light][data-design=aurevia] .v4-card-copy>h3{font-size:28px}
+  :root[data-theme=light][data-design=aurevia] .page-hero h1{font-size:clamp(38px,9.7vw,57px)}
+  :root[data-theme=light][data-design=aurevia] .full-loan-calculator .loan-breakdown{padding:18px}
+}
