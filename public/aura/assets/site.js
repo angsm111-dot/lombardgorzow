@@ -22,7 +22,8 @@
     const design = window.AuraDesign.current;
     // Both home compositions are available for comparison, with a single H1.
     // Swap only the heading tag; keep its children and attributes intact.
-    const activeHome = theme === 'light' && ['contrast','indigo'].includes(design) ? design : 'classic';
+    const composition = {'contrast-indigo':'contrast'}[design] || design;
+    const activeHome = theme === 'light' && ['contrast','indigo'].includes(composition) ? composition : 'classic';
     document.querySelectorAll('[data-home-heading]').forEach(heading => {
       const active = heading.dataset.homeHeading === activeHome;
       const tag = active ? 'H1' : 'H2';
@@ -39,7 +40,9 @@
       silk: 'Jedwab · Kość słoniowa, pudrowy róż i szczotkowana miedź.',
       aurevia: 'Aurevia · Granat, kobalt i biel z ciepłym złotem.',
       contrast: 'AURA + · Mocniejszy kontrast. Nowy układ całej witryny.',
-      indigo: 'Indygo · Niebieski fiolet, biel i monochromatyczne fotografie.'
+      indigo: 'Indygo · Niebieski fiolet, biel i monochromatyczne fotografie.',
+      'aura-indigo': 'AURA Indygo · Układ AURY, gradienty turkusu, niebieskiego i fioletu.',
+      'contrast-indigo': 'AURA+ Indygo · Układ AURY+, paleta Indygo i jasne powierzchnie.'
     };
     document.querySelectorAll('[data-theme-choice]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
@@ -49,7 +52,7 @@
     });
     const description = document.querySelector('[data-design-description]');
     if (description) description.textContent = theme === 'dark' ? 'Ciemna AURA · Wybierz powyżej jedną z jasnych odsłon.' : descriptions[design];
-    const browserColor = theme === 'dark' ? '#171326' : {aura:'#f8f6fc',pearl:'#f8f9fa',mineral:'#f5f4ed',silk:'#fbf6f1',aurevia:'#fbfbfa',contrast:'#f8f6fc',indigo:'#5b55ff'}[design];
+    const browserColor = theme === 'dark' ? '#171326' : {aura:'#f8f6fc',pearl:'#f8f9fa',mineral:'#f5f4ed',silk:'#fbf6f1',aurevia:'#fbfbfa',contrast:'#f8f6fc',indigo:'#5b55ff','aura-indigo':'#5659e9','contrast-indigo':'#5659e9'}[design];
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', browserColor);
     // Carry the choice in links as well, so switching pages still works when
     // the browser blocks storage. Fragment-only links keep their scroll target.

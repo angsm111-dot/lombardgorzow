@@ -17,6 +17,7 @@
 .swatch-aurevia{background:linear-gradient(135deg,#315dd9 0 42%,#eef3ff 43% 68%,#cf9f43)}
 .swatch-contrast{background:linear-gradient(135deg,#6535b0 0 45%,#147366 46% 75%,#c9a04e)}
 .swatch-indigo{background:#5b55ff}
+.swatch-aura-indigo,.swatch-contrast-indigo{background:linear-gradient(110deg,#197c92,#5659e9,#8439ce)}
 .design-current{font-size:10px;line-height:1.75;color:#796b7f;max-width:230px}
 :root[data-theme=dark] .design-picker{background:#1b1628;color:#d9c8e3;border-color:#46324f}
 :root[data-theme=dark] .design-picker-label>.eyebrow,:root[data-theme=dark] .design-current{color:#c3adcf}
