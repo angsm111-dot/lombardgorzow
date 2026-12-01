@@ -1,0 +1,150 @@
+/* Carrara and Statuario: original stone vectors, gold foil and polished silver. */
+:root[data-theme=light][data-material=marble]{
+  --aura-canvas:#fafaf8;--aura-ink:#353638;--aura-muted:#606166;
+  --v-paper:#fff;--v-ink:#353638;--v-muted:#606166;--v-line:#d8d8d3;
+  --v-accent:#83642f;--v-deep:#70552a;--v-metal:#97763c;--v-soft:#f0f0ec;
+  --m-gold:linear-gradient(115deg,#95713a,#eee2bb 20%,#b29356 41%,#f7edcf 58%,#a4884e 80%,#e0c995);
+  --m-silver:linear-gradient(115deg,#8f989e,#f8fafb 21%,#b5bdc3 43%,#fff 60%,#a0a9b0 82%,#e5e9ec);
+  --m-stone:url("media/carrara-marble.svg");--m-ornament:url("media/marble-ornament.svg");
+  --v-wash:linear-gradient(125deg,#fbfbf9,#eeeeeb 53%,#f6f7f7);
+  --v-gradient:linear-gradient(105deg,#705225,#98763b 50%,#78622e);
+  --v-button:var(--m-gold);--v-foil:var(--m-gold);
+  --v-title:Cormorant,Georgia,serif;--v-title-weight:400;--v-tracking:-.035em;
+}
+:root[data-theme=light][data-design=contrast-statuario]{
+  --aura-canvas:#f7f8f8;--v-ink:#353b40;--aura-ink:#353b40;--v-muted:#5c646b;--aura-muted:#5c646b;
+  --v-line:#d2d7da;--v-accent:#65727d;--v-deep:#495761;--v-soft:#e9edef;
+  --m-stone:url("media/statuario-marble.svg");--v-button:var(--m-silver);
+  --v-gradient:linear-gradient(110deg,#3b4751,#677680 48%,#47525b);
+}
+.swatch-aura-carrara{background:linear-gradient(125deg,#f5f5f3,#a68a4e 35%,#fff 53%,#a6aeb4 75%,#f7f7f6)}
+.swatch-contrast-statuario{background:linear-gradient(125deg,#9ca7af,#fff 40%,#c2c9ce 63%,#a4884e)}
+.design-options :is([data-design-choice=aura-carrara],[data-design-choice=contrast-statuario]){white-space:normal;gap:7px}
+
+/* A fine two-metal rule and restrained jewellery-like navigation details. */
+:root[data-theme=light][data-material=marble] .site-nav{border-color:var(--v-line)}
+:root[data-theme=light][data-material=marble] .site-nav:before{background:#fffffff0}
+:root[data-theme=light][data-material=marble] .site-nav:after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:linear-gradient(90deg,transparent,#ae9053 20%,#e2dac7 46%,#9ca5ad 76%,transparent)}
+:root[data-theme=light][data-material=marble] .site-nav>.nav-links{color:var(--v-ink);border-color:var(--v-line)}
+:root[data-theme=light][data-material=marble] .brand{color:#414348}
+:root[data-theme=light][data-material=marble] :is(.brand-period,.aura-logo){color:#97763c}
+:root[data-theme=light][data-material=marble] :is(.brand-descriptor,.field-label,.small-note,.result-count){color:var(--v-muted)}
+:root[data-theme=light][data-material=marble] .site-nav>.phone{color:var(--v-ink);border-color:#bca978;background:#fff}
+:root[data-theme=light][data-material=marble] :is(.design-picker,.catalog-controls,.blog-filters){background:#f5f5f2;border-color:var(--v-line)}
+:root[data-theme=light][data-material=marble] :is(input[type=number],input[type=search],select,.segmented button,.blog-categories button,.quick-amounts button){border-color:#c8c9c7;color:var(--v-ink);background:#fff}
+:root[data-theme=light][data-material=marble] :is(.segmented button[aria-pressed=true],.blog-categories button[aria-pressed=true],.period-button>input:checked+span,.theme-switch button[aria-pressed=true]){background:var(--v-button);border-color:#b7a16e;color:#373630}
+:root[data-theme=light][data-material=marble] :is(.btn,.contact-card>.btn,.map-placeholder>.btn):not(.text-link){background:var(--v-button);border-color:#b49c64;color:#37352e;box-shadow:inset 0 1px #ffffffc0,0 4px 12px #45413b0b}
+:root[data-theme=light][data-material=marble] .text-link:not(.v4-primary):not(.btn){color:var(--v-deep);border-color:#bba579;background:none}
+:root[data-theme=light][data-material=marble] :is(.btn,.text-link,.home-route-card,.cx-choice):focus-visible{outline:2px solid #806533;outline-offset:4px}
+
+/* Carrara: a softly veined cover, straight foil frame, silver inner details. */
+:root[data-theme=light][data-design=aura-carrara] .v4-hero.aura-hero{background-image:linear-gradient(100deg,#ffffff99,#ffffff10),var(--m-stone);background-size:cover;background-position:center}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero:before{background:linear-gradient(128deg,transparent 58%,#ffffff66 58.1%,transparent 79%)}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero h1{font-family:Cormorant,Georgia,serif;font-size:clamp(72px,7.7vw,112px);font-weight:400;line-height:.98;letter-spacing:-.045em;color:#37383a}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero h1>span{background-image:var(--v-gradient)}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero :is(.v4-location,.v4-hero-intro,.v4-hero-visit p,.v4-art-heading,.v4-art-footnote){color:#5d5e60}
+:root[data-theme=light][data-design=aura-carrara] .v4-location>span{background:#9e7c3f;box-shadow:0 0 0 4px #b9a37520}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero.aura-hero .v4-primary{background:var(--m-gold);color:#403723;border-color:#ad8d4b;box-shadow:inset 0 1px #fff5d5,0 6px 18px #8f784d16}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero.aura-hero .v4-secondary{background:var(--m-silver);color:#424b52;border-color:#b0b8bd}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero-visit{border-color:#c8c3b5}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero-visit strong{color:#434448}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero-visit>a{background:#f9fafb;border-color:#b6bcc1;color:#59646e}
+:root[data-theme=light][data-design=aura-carrara] .v4-hero-copy:after{content:"";display:block;width:220px;height:27px;margin-top:24px;background:var(--m-ornament) center/contain no-repeat}
+:root[data-theme=light][data-design=aura-carrara] .v4-gold-frame{padding:7px;transform:none;background:var(--m-gold);box-shadow:12px 14px 0 #e3e5e56b,0 20px 48px #45433c14}
+:root[data-theme=light][data-design=aura-carrara] .v4-gold-frame:after{inset:0;border:0;background:url("media/marble-frame.svg") center/100% 100% no-repeat}
+:root[data-theme=light][data-design=aura-carrara] .v4-gold-frame>figure{border:2px solid #e6e9eb}
+:root[data-theme=light][data-design=aura-carrara] .v4-gold-frame figcaption{color:#3c3b38;background:linear-gradient(0deg,#faf9f5fc,#faf9f5e0 63%,transparent)}
+:root[data-theme=light][data-design=aura-carrara] .v4-metal-label{background:linear-gradient(110deg,#f5efdf,#ffffff 48%,#e6eaed);transform:none;border-color:#c8b783;box-shadow:0 6px 18px #5452500c}
+:root[data-theme=light][data-design=aura-carrara] .v4-metal-label>span{color:#86672d}
+:root[data-theme=light][data-design=aura-carrara] .v4-metal-label>span+span{color:#596975;border-color:#babfc3}
+:root[data-theme=light][data-design=aura-carrara] .v4-visual-note{background:#fffffff0;border-color:#b6bfc4;box-shadow:0 10px 24px #4e55540b}
+:root[data-theme=light][data-design=aura-carrara] .v4-route-card.home-route-card{background:#fff;border-color:#d3d4d1}
+:root[data-theme=light][data-design=aura-carrara] :is(.v4-loan-card.home-route-card,.v4-blog-card.home-route-card){background:linear-gradient(120deg,#f8f8f5,#eeeae0);border-top-color:#b59b62}
+:root[data-theme=light][data-design=aura-carrara] :is(.v4-sale-card.home-route-card,.v4-contact-card.home-route-card){background:linear-gradient(120deg,#f8f9f9,#e9edef);border-color:#c4cbd0}
+:root[data-theme=light][data-design=aura-carrara] .v4-buy-card.home-route-card{background-image:linear-gradient(90deg,#ffffffc0,#ffffff88),var(--m-stone);background-size:cover}
+:root[data-theme=light][data-design=aura-carrara] .v4-route-card:before{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #bca87944}
+:root[data-theme=light][data-design=aura-carrara] .v4-directory-heading h2{font-family:Cormorant,Georgia,serif;font-size:49px;font-weight:400;letter-spacing:-.03em}
+:root[data-theme=light][data-design=aura-carrara] .v4-card-copy>h3{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.025em}
+:root[data-theme=light][data-design=aura-carrara] :is(.v4-buy-card .v4-card-copy>h3,.v4-rings-card .v4-card-copy>h3){font-size:43px}
+
+/* Statuario: silver-led stone, architectural rules and small gold diamonds. */
+:root[data-theme=light][data-design=contrast-statuario] .cx-hero{position:relative;isolation:isolate;background-image:linear-gradient(100deg,#ffffffb3,#ffffff33),var(--m-stone);background-size:cover;background-position:center;border-color:#c6cdd1}
+:root[data-theme=light][data-design=contrast-statuario] .cx-hero-meta{border-color:#b3b8ba}
+:root[data-theme=light][data-design=contrast-statuario] :is(.cx-hero-meta>.eyebrow,.cx-hero-meta>a,.cx-intro){color:#59636a}
+:root[data-theme=light][data-design=contrast-statuario] .cx-hero-meta>.eyebrow>span{background:#a18751;transform:rotate(45deg)}
+:root[data-theme=light][data-design=contrast-statuario] .cx-title-row{position:relative}
+:root[data-theme=light][data-design=contrast-statuario] .cx-title-row:after{content:"";position:absolute;bottom:9px;left:2px;width:210px;height:24px;background:var(--m-ornament) center/contain no-repeat;pointer-events:none}
+:root[data-theme=light][data-design=contrast-statuario] .cx-title-row .cx-headline{font-family:Cormorant,Georgia,serif;font-weight:400;font-size:clamp(74px,8.2vw,119px);letter-spacing:-.04em;color:#343b41}
+:root[data-theme=light][data-design=contrast-statuario] .cx-title-row .cx-headline>span{background-image:var(--v-gradient)}
+:root[data-theme=light][data-design=contrast-statuario] .cx-title-row .cx-headline>em{color:#8b6e35}
+:root[data-theme=light][data-design=contrast-statuario] .cx-intro{border-color:#b29c67}
+:root[data-theme=light][data-design=contrast-statuario] .cx-sign{color:#a0a9af}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice{color:#42494f;border-color:#c4cacd;box-shadow:inset 0 0 0 6px #ffffff60}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice-gold{background:linear-gradient(125deg,#f4f1e8,#e6dcc3);border-top:2px solid #a68a50}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice-loan{background:linear-gradient(125deg,#eef1f3,#d5dde2);border-top:2px solid #99a6b0}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice-sale{background-image:linear-gradient(120deg,#ffffffe0,#ffffff70),var(--m-stone);background-size:cover;border-top:2px solid #a79f8a}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice:after{content:"";position:absolute;right:28px;top:26px;width:7px;height:7px;transform:rotate(45deg);border:1px solid #ac915b;background:#ffffff88}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice>strong{font-family:Cormorant,Georgia,serif;font-size:37px;font-weight:400;letter-spacing:-.025em}
+:root[data-theme=light][data-design=contrast-statuario] .cx-choice-detail{color:#5b6267}
+:root[data-theme=light][data-design=contrast-statuario] :is(.cx-editorial h2,.cx-section-heading h2,.cx-story>h3,.cx-rings h2){font-family:Cormorant,Georgia,serif;font-weight:400;color:#3c4348}
+:root[data-theme=light][data-design=contrast-statuario] :is(.cx-editorial h2 em,.cx-section-heading h2 em,.cx-service-rows>a>.icon-arrow,.cx-story>.icon-arrow,.cx-rings h2 em){color:#8a703a}
+:root[data-theme=light][data-design=contrast-statuario] :is(.cx-editorial-copy>.eyebrow,.cx-section-heading .eyebrow,.cx-rings .eyebrow,.cx-editorial-copy>p:not(.eyebrow),.cx-service-rows>a>span,.cx-story>span,.cx-rings p:not(.eyebrow)){color:#62696d}
+:root[data-theme=light][data-design=contrast-statuario] .cx-service-rows>a>strong{color:#41494f}
+:root[data-theme=light][data-design=contrast-statuario] :is(.cx-service-rows>a,.cx-story,.cx-editorial>figure){border-color:#b2b9bc}
+:root[data-theme=light][data-design=contrast-statuario] .cx-story{border-top:1px solid #b7a06c}
+:root[data-theme=light][data-design=contrast-statuario] .cx-story:after{content:"";display:block;width:70px;height:1px;background:var(--m-gold);margin-top:24px}
+:root[data-theme=light][data-design=contrast-statuario] :is(.cx-editorial figcaption,.cx-metal-sign){background:linear-gradient(115deg,#f3f5f6,#fdfcf8);color:#5b6165;border-color:#b4bdc3}
+:root[data-theme=light][data-design=contrast-statuario] .cx-metal-sign>span{color:#8997a2;border-color:#b9c1c6}
+:root[data-theme=light][data-design=contrast-statuario] .cx-section-heading>.text-link{color:#806533;border-color:#bca674}
+:root[data-theme=light][data-design=contrast-statuario] .cx-rings{background-image:linear-gradient(90deg,#ffffffcc,#ffffff40),var(--m-stone);background-size:cover;border-color:#bac1c4}
+:root[data-theme=light][data-design=contrast-statuario] .cx-rings .cx-rings-button{background:var(--m-gold);color:#463b28;border-color:#b6a170}
+:root[data-theme=light][data-design=contrast-statuario] .cx-visit{background-image:linear-gradient(110deg,#f5f7f9dd,#fff9),var(--m-stone);background-size:cover;color:#3a4248;border-top:2px solid #b59c64}
+:root[data-theme=light][data-design=contrast-statuario] .cx-visit :is(h2,h2>span){color:#414a51}
+:root[data-theme=light][data-design=contrast-statuario] .cx-visit h2>span{color:#896c33}
+:root[data-theme=light][data-design=contrast-statuario] .cx-home .cx-visit :is(.eyebrow,p:not(.eyebrow)){color:#606a70}
+:root[data-theme=light][data-design=contrast-statuario] .cx-home .cx-visit .btn{background:var(--m-gold);color:#403723;border-color:#b49b62}
+:root[data-theme=light][data-design=contrast-statuario] .cx-home .cx-visit .text-link{color:#4d5a64;border-color:#b0bac2;background:none}
+
+/* Every service, article, price view and contact page shares the materials. */
+:root[data-theme=light][data-material=marble] .page-hero{background-image:linear-gradient(110deg,#ffffffbb,#ffffff44),var(--m-stone);background-size:cover;border-color:#c5c6c2;border-top-color:#b29860}
+:root[data-theme=light][data-material=marble] .page-hero>.wrap:after{display:block;width:110px;inset:10px 8px auto auto;height:110px;transform:none;background:url("media/marble-frame.svg") center/contain no-repeat;border:0;opacity:.65;pointer-events:none}
+:root[data-theme=light][data-material=marble] .page-hero h1{color:var(--v-ink)}
+:root[data-theme=light][data-material=marble] .page-hero :is(.eyebrow,.breadcrumbs,.page-lead){color:var(--v-muted)}
+:root[data-theme=light][data-material=marble] :is(.price-list-panel,.offer-card,.blog-card,.contact-card,.detail-card,.text-page,.full-loan-calculator){background:#fff;border-color:var(--v-line)}
+:root[data-theme=light][data-material=marble] :is(.buyback-form,.contact-map-frame,.article-toc,.hours-card,.address-card,.page-contact-strip){background-image:linear-gradient(120deg,#ffffffc9,#f4f5f599),var(--m-stone);background-size:cover;border-color:#c5c7c5}
+:root[data-theme=light][data-material=marble] .reviews-page .google-card{background:var(--v-wash);border-color:#bba470}
+:root[data-theme=light][data-material=marble] .reviews-page-copy>h2>span{color:var(--v-deep)}
+:root[data-theme=light][data-material=marble] :is(.article-toc a,.article-prose){color:var(--v-muted);border-color:var(--v-line)}
+:root[data-theme=light][data-material=marble] :is(.article-header,.loan-page-guide,.loan-page-guide li,.rings-page figure,.map-container){border-color:#b6baba}
+:root[data-theme=light][data-material=marble] .article-header{border-bottom-color:#b59a60}
+:root[data-theme=light][data-material=marble] .price-table th{color:#646769;background:#f0f1ee}
+:root[data-theme=light][data-material=marble] .map-placeholder{background:linear-gradient(90deg,#ffffff88 1px,transparent 1px),linear-gradient(#ffffff88 1px,transparent 1px),var(--v-wash);background-size:35px 35px,35px 35px,auto}
+:root[data-theme=light][data-material=marble] .service-detail{background:#fff;border-color:var(--v-line)}
+:root[data-theme=light][data-material=marble] .service-detail:nth-child(even){background:var(--v-wash)}
+:root[data-theme=light][data-material=marble] .full-loan-calculator{box-shadow:0 7px 0 #e5e6e199}
+:root[data-theme=light][data-material=marble] .full-loan-calculator .loan-breakdown{background:linear-gradient(125deg,#f4f3ed,#e1e5e7);border-color:#b9b8aa;box-shadow:inset 0 2px #c2aa70}
+:root[data-theme=light][data-material=marble] .full-loan-calculator .loan-breakdown :is(.loan-total,.loan-result-lines strong,.loan-result-lines>div,.loan-total-label){color:#454b4d}
+:root[data-theme=light][data-material=marble] .full-loan-calculator.full-loan-calculator>.btn{background:var(--v-button);border-color:#b59c66;color:#383a3a}
+:root[data-theme=light][data-material=marble] .full-footer{background-image:linear-gradient(120deg,#ffffff99,#ffffff44),var(--m-stone);background-size:cover;border-top:1px solid #ad9361}
+:root[data-theme=light][data-material=marble] .full-footer:before{content:"";display:block;width:240px;height:30px;background:var(--m-ornament) center/contain no-repeat;margin:0 auto 15px}
+:root[data-theme=light][data-material=marble] .full-footer .brand{color:#41484b}
+:root[data-theme=light][data-material=marble] .full-footer .footer-grid>div:not(.footer-identity)>a{color:#60696f}
+:root[data-theme=light][data-material=marble] .full-footer .footer-grid>div:not(.footer-identity)>h2{color:#41494e}
+:root[data-theme=light][data-material=marble] .full-footer.full-footer :is(.footer-identity>p,.footer-bottom){color:#62696b;border-color:#c8c6bc}
+
+@media(max-width:1100px){
+ :root[data-theme=light][data-design=aura-carrara] .v4-hero h1{font-size:clamp(62px,7.5vw,89px)}
+ :root[data-theme=light][data-design=contrast-statuario] .cx-title-row .cx-headline{font-size:clamp(65px,8.5vw,93px)}
+}
+@media(max-width:700px){
+ :root[data-theme=light][data-design=aura-carrara] .v4-hero h1{font-size:clamp(58px,15vw,80px);line-height:1.02}
+ :root[data-theme=light][data-design=aura-carrara] .v4-hero-copy:after{width:160px;height:22px;margin-top:18px}
+ :root[data-theme=light][data-design=aura-carrara] .v4-gold-frame{padding:5px;box-shadow:7px 9px 0 #d9ddde77,0 15px 35px #45433c12}
+ :root[data-theme=light][data-design=aura-carrara] .v4-directory-heading h2{font-size:39px}
+ :root[data-theme=light][data-design=aura-carrara] .v4-card-copy>h3{font-size:35px}
+ :root[data-theme=light][data-design=aura-carrara] :is(.v4-buy-card .v4-card-copy>h3,.v4-rings-card .v4-card-copy>h3){font-size:37px}
+ :root[data-theme=light][data-design=contrast-statuario] .cx-title-row .cx-headline{font-size:clamp(53px,14vw,75px);line-height:1.04}
+ :root[data-theme=light][data-design=contrast-statuario] .cx-choice>strong{font-size:33px}
+ :root[data-theme=light][data-design=contrast-statuario] .cx-title-row:after{width:155px;height:20px;bottom:7px}
+ :root[data-theme=light][data-material=marble] .page-hero>.wrap:after{width:65px;height:65px;opacity:.45}
+}

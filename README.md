@@ -259,9 +259,9 @@ Przeszukano oficjalny ThemeForest.net i otwarto karty Bulkit, Nosic, City Listin
 Ponownie sprawdzono pięć szerokości, interakcje, dialogi, schowek i wyszukiwarkę; dodatkowo zweryfikowano cztery prawdziwe linki w telefonie wersji 48. Podgląd wizualny zestawienia: `/tmp/themeforest-five-overview.jpg`; poszczególne zrzuty: `/tmp/sezam-studio-{44..48}-{390,1440}.png`.
 
 
-## Podgląd AURA — dziesięć projektów
+## Podgląd AURA — dwanaście projektów
 
-`public/aura/` to niezależny statyczny podgląd strony Lombard SEZAM z projektu `gorzowlombard`, przygotowany 1 grudnia 2026. Strona główna porównania pozwala przełączać AURĘ, AURĘ+, Aurevię, Indygo z gradientami, Perłę, Minerał, Jedwab, ciemną AURĘ oraz dodatkowe AURA Indygo i AURA+ Indygo. Dwa nowe warianty zachowują układy AURY i AURY+, z gradientami turkusu, niebieskiego i fioletu w kolorystyce Indygo. Każdy projekt ma 18 osobnych dokumentów HTML.
+`public/aura/` to niezależny statyczny podgląd strony Lombard SEZAM z projektu `gorzowlombard`, przygotowany 1 grudnia 2026. Strona główna porównania pozwala przełączać AURĘ, AURĘ+, Aurevię, Indygo z gradientami, Perłę, Minerał, Jedwab, ciemną AURĘ oraz dodatkowe AURA Indygo i AURA+ Indygo. Dwa nowe warianty zachowują układy AURY i AURY+, z gradientami turkusu, niebieskiego i fioletu w kolorystyce Indygo. Do porównania dodano również AURĘ Carrara i AURĘ+ Statuario: biało-szary marmur, złote i srebrne detale, dekoracyjne narożniki i szeryfowa typografia. W AURZE Indygo oraz Carrarze główne zdjęcie przedstawia wygenerowaną kompozycję ilustracyjną złotej sztabki, monety z liściem klonu i marmuru. Każdy projekt ma 18 osobnych dokumentów HTML.
 
 GitHub Pages publikuje go w podkatalogu `/lombardgorzow/aura/`. Po wdrożeniu workflow sprawdza bez logowania prawidłowe wydanie i sumy kontrolne wszystkich publicznych dokumentów, stylów, skryptów i zdjęć. Bez PHP i serwerowej autoryzacji OLX: katalog jest datowaną kopią ze źródła SEZAMU. Cennik korzysta z istniejącego publicznego API; błąd lub nieaktualne dane ukrywają ceny.
 
