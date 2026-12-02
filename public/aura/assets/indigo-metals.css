@@ -1,0 +1,193 @@
+/* Three restrained Indygo editions, with real-colour gold and reflective metal. */
+:root[data-theme=light][data-material=metal]{
+  --aura-canvas:#fafaf8;--aura-ink:#343a3f;--aura-muted:#59636b;
+  --v-paper:#fff;--v-ink:#343a3f;--v-muted:#59636b;--v-line:#cfd5d8;
+  --v-accent:#836936;--v-deep:#65522b;--v-metal:#987c44;--v-soft:#eef0ed;
+  --im-gold:linear-gradient(115deg,#92723a,#d1b571 15%,#f8ecc8 24%,#b28b46 37%,#f2df9e 50%,#9f7a3a 67%,#edd69e 79%,#b79755);
+  --im-chrome:linear-gradient(113deg,#747f86,#dce2e5 13%,#fff 24%,#9ca8af 35%,#eef1f3 51%,#818e97 66%,#fdfefe 80%,#aab5bc);
+  --im-action-gold:linear-gradient(115deg,#d2ba7c,#f7ebc8 24%,#ddc38a 47%,#fff0c8 68%,#cbb071);
+  --im-action-chrome:linear-gradient(115deg,#c4cdd3,#f9fbfc 24%,#dde3e7 47%,#fff 68%,#b9c3ca);
+  --im-brush:repeating-linear-gradient(0deg,#ffffff06 0 1px,#4c515f06 1px 2px);
+  --im-hero-ink:#3b3b37;--im-hero-muted:#60615a;--im-rule:#b7aa8e;
+  --v-foil:var(--im-gold);--v-button:var(--im-action-gold);
+  --im-heading-gradient:linear-gradient(110deg,#725622,#967842 46%,#735527);
+  --v-gradient:var(--im-heading-gradient);--v-title:Manrope,Arial,sans-serif;--v-title-weight:400;--v-tracking:-.045em;
+}
+:root[data-theme=light][data-design=indigo-aurum]{
+  --aura-canvas:#fbfaf7;--v-ink:#393a36;--aura-ink:#393a36;--v-muted:#626259;--aura-muted:#626259;
+  --v-line:#dbd5c6;--v-soft:#f2eee4;
+  --ig-gradient:linear-gradient(116deg,#f9f7f1,#ece2c8 52%,#f6f2e7);
+  --v-wash:linear-gradient(115deg,#faf8f2,#eee7d7 55%,#f6f3eb);
+  --v-title:Cormorant,Georgia,serif;--v-tracking:-.035em;
+}
+:root[data-theme=light][data-design=indigo-platinum]{
+  --aura-canvas:#f7f9fa;--v-ink:#35434d;--aura-ink:#35434d;--v-muted:#596873;--aura-muted:#596873;
+  --v-line:#cdd5db;--v-soft:#eaf0f3;--v-accent:#526979;--v-deep:#415867;
+  --ig-gradient:linear-gradient(115deg,#e4e9ec,#f7f9fa 48%,#d7e0e5);
+  --v-wash:linear-gradient(120deg,#f6f8fa,#e7edf1 55%,#f1f5f7);
+  --im-hero-ink:#3b4b57;--im-hero-muted:#596a76;--im-rule:#b7c1c8;
+  --v-foil:var(--im-chrome);--v-button:var(--im-action-chrome);
+  --im-heading-gradient:linear-gradient(110deg,#37434d,#667782 48%,#3d4a54);
+}
+:root[data-theme=light][data-design=indigo-graphite]{
+  --aura-canvas:#f5f6f7;--v-ink:#35414a;--aura-ink:#35414a;--v-muted:#5b6872;--aura-muted:#5b6872;
+  --v-line:#cbd2d7;--v-soft:#e8edf0;
+  --ig-gradient:linear-gradient(115deg,#4b5861,#2e3a44 53%,#53616c);
+  --v-wash:linear-gradient(120deg,#f4f6f8,#e6ebef 55%,#eef2f5);
+  --im-hero-ink:#fff;--im-hero-muted:#e8edf0;--im-rule:#bdab7a88;
+  --im-heading-gradient:linear-gradient(110deg,#3b4751,#697883 50%,#47525b);
+  --v-title:Space,Manrope,Arial,sans-serif;
+}
+.swatch-indigo-aurum{background:linear-gradient(115deg,#a38446,#f7ebc8 35%,#c2a15d 65%,#e4cf9f)}
+.swatch-indigo-platinum{background:linear-gradient(115deg,#8c9aa4,#fff 35%,#b6c2ca 65%,#e1e8ed)}
+.swatch-indigo-graphite{background:linear-gradient(115deg,#37444f,#73808a 48%,#bba16c)}
+.design-options [data-design-choice^="indigo-"]{white-space:normal;gap:6px}
+
+/* A gold signature, chrome rules and buttons with restrained reflected light. */
+:root[data-theme=light][data-material=metal] .site-nav{border-color:var(--v-line);background:linear-gradient(#fff,#fff) padding-box,var(--im-gold) border-box}
+:root[data-theme=light][data-material=metal] .site-nav .brand{color:var(--v-ink)}
+:root[data-theme=light][data-material=metal] :is(.brand-period,.aura-logo){color:#97763c}
+:root[data-theme=light][data-material=metal] .aura-logo{position:relative;display:block;width:36px;height:42px;flex:0 0 36px;font-size:0;color:transparent;background:var(--im-gold);background-clip:border-box;clip-path:polygon(50% 0,59% 35%,100% 50%,59% 65%,50% 100%,41% 65%,0 50%,41% 35%)}
+:root[data-theme=light][data-material=metal] .aura-logo:after{content:"";position:absolute;inset:5px;background:#fff;clip-path:polygon(50% 0,59% 35%,100% 50%,59% 65%,50% 100%,41% 65%,0 50%,41% 35%)}
+:root[data-theme=light][data-material=metal] :is(.brand-descriptor,.site-nav .nav-links){color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] .nav-links a[aria-current=page]{color:var(--v-deep)}
+:root[data-theme=light][data-material=metal] :is(.design-picker,.catalog-controls,.blog-filters){background:var(--v-paper);border-color:var(--v-line)}
+:root[data-theme=light][data-material=metal] .site-nav .phone{background:var(--im-action-chrome);border-color:#a8b2b9;color:#3c4b56}
+:root[data-theme=light][data-material=metal] :is(.btn,.contact-card>.btn,.map-placeholder>.btn):not(.text-link){position:relative;overflow:hidden;background:var(--im-brush),var(--v-button);border-color:#b4a16e;color:#3c361f;box-shadow:inset 0 1px #ffffffd9,0 5px 13px #43433b13;border-radius:3px}
+:root[data-theme=light][data-material=metal] .btn:before{content:"";position:absolute;inset:-1px auto -1px -45%;width:30%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff70,transparent);pointer-events:none;transition:left .7s ease}
+:root[data-theme=light][data-material=metal] .text-link:not(.v4-primary):not(.btn){color:var(--v-deep);background:none;border-color:#b49a60}
+:root[data-theme=light][data-material=metal] :is(.btn,.text-link,.ig-rows>a):focus-visible{outline:2px solid #92753f;outline-offset:4px}
+
+/* The opening stays close to Indygo, with one family of tones in each edition. */
+:root[data-theme=light][data-material=metal] .ig-hero{background:var(--im-brush),var(--ig-gradient);color:var(--im-hero-ink);border-bottom:1px solid var(--im-rule)}
+:root[data-theme=light][data-material=metal] .ig-heading{border-color:var(--im-rule)}
+:root[data-theme=light][data-material=metal] .ig-headline{color:var(--im-hero-ink);font-family:var(--v-title);font-weight:400}
+:root[data-theme=light][data-material=metal] .ig-heading>.eyebrow{color:var(--im-hero-muted)!important}
+:root[data-theme=light][data-material=metal] .ig-hero-bottom>p{color:var(--im-hero-muted)}
+:root[data-theme=light][data-material=metal] .ig-home .ig-hero .ig-primary{background:var(--im-brush),var(--im-action-gold);color:#40331e;border-color:#b2995a;box-shadow:inset 0 1px #fff3d4,0 5px 15px #54432916}
+:root[data-theme=light][data-material=metal] .ig-home .ig-hero .ig-outline{background:var(--im-action-chrome);color:#3c4b56;border-color:#aab5bd;box-shadow:inset 0 1px #fff}
+:root[data-theme=light][data-material=metal] .ig-panorama{position:relative;background:var(--v-foil);border:1px solid #aeb5b9;padding:7px;box-shadow:0 12px 35px #3e454313,inset 0 1px #ffffffe0}
+:root[data-theme=light][data-material=metal] .ig-panorama:after{content:"";position:absolute;inset:2px;pointer-events:none;background:url("media/marble-frame.svg") center/100% 100% no-repeat;z-index:2;opacity:.8}
+:root[data-theme=light][data-material=metal] .ig-panorama>img{display:block;filter:none;border:1px solid #ffffff99}
+:root[data-theme=light][data-material=metal] .ig-panorama>figcaption{background:var(--v-paper);color:var(--v-muted);position:relative;border-top:1px solid #b7a577}
+:root[data-theme=light][data-material=metal] .ig-panorama .icon-arrow{color:#8e713a}
+:root[data-theme=light][data-material=metal] .ig-section-heading>h2{font-family:var(--v-title);background:var(--im-heading-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+:root[data-theme=light][data-material=metal] .ig-section-heading>.eyebrow{color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] .ig-rows>a{border-color:var(--v-line)}
+:root[data-theme=light][data-material=metal] .ig-rows>a>strong{color:var(--v-ink);font-family:var(--v-title);font-weight:400}
+:root[data-theme=light][data-material=metal] .ig-rows>a>p{color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] :is(.ig-rows>a>span,.ig-rows .icon-arrow,.ig-extra>a,.ig-journal>div>a>.icon-arrow){color:var(--v-deep)}
+:root[data-theme=light][data-material=metal] .ig-rings{background:var(--im-brush),var(--v-wash);color:var(--v-ink);border-block:1px solid #baa675}
+:root[data-theme=light][data-material=metal] .ig-rings img{filter:none;box-shadow:0 0 0 1px #b5bdc2,5px 5px 0 #b9a37550}
+:root[data-theme=light][data-material=metal] .ig-rings .eyebrow{color:var(--v-muted)!important}
+:root[data-theme=light][data-material=metal] .ig-rings h2{color:var(--v-ink);font-family:var(--v-title)}
+:root[data-theme=light][data-material=metal] .ig-rings p:not(.eyebrow){color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] .ig-home .ig-rings .btn{background:var(--v-button);color:#403821;border-color:#b6a36e}
+:root[data-theme=light][data-material=metal] .ig-journal>div>a{border-top:2px solid transparent;border-image:var(--im-gold) 1}
+:root[data-theme=light][data-material=metal] .ig-journal>div>a>span{color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] .ig-journal h3{color:var(--v-ink);font-family:var(--v-title)}
+:root[data-theme=light][data-material=metal] .ig-journal>.text-link{color:var(--v-deep)}
+:root[data-theme=light][data-material=metal] .ig-contact{background:var(--im-brush),var(--v-wash);border-top:1px solid #b5a06e}
+:root[data-theme=light][data-material=metal] .ig-contact :is(.eyebrow,p:not(.eyebrow)){color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] .ig-contact h2{color:var(--v-ink);font-family:var(--v-title)}
+:root[data-theme=light][data-material=metal] .ig-phone{color:var(--v-deep)}
+
+/* Aurum: warm paper, generous serif headings and three framed service panels. */
+:root[data-theme=light][data-design=indigo-aurum] .ig-heading{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+:root[data-theme=light][data-design=indigo-aurum] .ig-heading>.eyebrow{padding:0;letter-spacing:.16em}
+:root[data-theme=light][data-design=indigo-aurum] .ig-headline{text-align:left;font-size:clamp(72px,7.8vw,112px);line-height:1.02;letter-spacing:-.04em}
+:root[data-theme=light][data-design=indigo-aurum] .ig-panorama{border-color:#b19556;box-shadow:0 16px 38px #806b3e18,7px 7px 0 #d9ddde80}
+:root[data-theme=light][data-design=indigo-aurum] .ig-section-heading>h2{font-size:52px;line-height:1.04;letter-spacing:-.025em}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rows>a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;position:relative;padding:28px 29px 44px;min-height:278px;background:linear-gradient(125deg,#fff,#f8f6f0);border:1px solid #c7b689;box-shadow:inset 0 0 0 5px #fff,0 5px 18px #50452c07}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>span{font:400 29px/1 Cormorant,Georgia,serif;color:#967842}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>strong{font:400 34px/1.12 Cormorant,Georgia,serif;letter-spacing:-.025em}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>p{font-size:12px;line-height:1.8}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>.icon-arrow{position:absolute;right:24px;bottom:23px}
+:root[data-theme=light][data-design=indigo-aurum] .ig-rings h2{font-size:56px;line-height:1.04}
+
+/* Platinum: a cool polished surface, chrome picture frame and gold hairlines. */
+:root[data-theme=light][data-design=indigo-platinum] .ig-hero{border-top:1px solid #ffffffd0}
+:root[data-theme=light][data-design=indigo-platinum] .ig-headline{font-weight:400;letter-spacing:-.055em}
+:root[data-theme=light][data-design=indigo-platinum] .ig-panorama{padding:9px;box-shadow:0 17px 38px #42576a16,inset 0 0 0 2px #e6ebef}
+:root[data-theme=light][data-design=indigo-platinum] .ig-panorama>figcaption{background:linear-gradient(110deg,#fff,#edf1f4);border-top-color:#b9a572}
+:root[data-theme=light][data-design=indigo-platinum] .ig-rows>a{padding-inline:22px;border-top:1px solid #bdc9d1;background:linear-gradient(110deg,#ffffff80,#f2f6f8);box-shadow:inset 0 1px #fff}
+:root[data-theme=light][data-design=indigo-platinum] .ig-rows>a:nth-child(2){background:linear-gradient(110deg,#e9eff3,#f8fafb)}
+:root[data-theme=light][data-design=indigo-platinum] .ig-rows>a>span{display:grid;place-items:center;min-height:36px;border:1px solid #bdc9d1;background:var(--im-action-chrome);color:#52616c}
+:root[data-theme=light][data-design=indigo-platinum] .ig-rings{border-bottom-color:#b4a16d}
+
+/* Graphite: a steel opening with warm gold, followed by bright content. */
+:root[data-theme=light][data-design=indigo-graphite] .ig-heading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:25px}
+:root[data-theme=light][data-design=indigo-graphite] .ig-heading>.eyebrow{padding:0;letter-spacing:.15em}
+:root[data-theme=light][data-design=indigo-graphite] .ig-headline{text-align:center;font-family:Space,Manrope,Arial,sans-serif;font-size:clamp(54px,6.6vw,94px);line-height:1.09;letter-spacing:-.055em}
+:root[data-theme=light][data-design=indigo-graphite] .ig-home .ig-hero .ig-outline{background:#ffffff08;color:#f1e4c7;border-color:#c5ac72;box-shadow:inset 0 1px #ffffff12}
+:root[data-theme=light][data-design=indigo-graphite] .ig-panorama{padding:7px;background:var(--im-chrome);border-color:#91a0ac;box-shadow:0 15px 40px #26343f22}
+:root[data-theme=light][data-design=indigo-graphite] .ig-panorama>figcaption{background:linear-gradient(110deg,#f3f5f6,#fff);border-top:2px solid transparent;border-image:var(--im-gold) 1}
+:root[data-theme=light][data-design=indigo-graphite] .ig-rows>a{margin-bottom:13px;padding:27px 24px;border:1px solid #c6cfd6;border-left:3px solid #ad8e4f;background:linear-gradient(110deg,#fff,#eaf0f4);box-shadow:inset 0 1px #fff}
+:root[data-theme=light][data-design=indigo-graphite] .ig-rows>a>span{font:400 28px/1 Space,Arial,sans-serif;color:#8a713c}
+:root[data-theme=light][data-design=indigo-graphite] .ig-rings{background:var(--im-brush),var(--ig-gradient);color:#fff}
+:root[data-theme=light][data-design=indigo-graphite] .ig-rings h2{color:#fff}
+:root[data-theme=light][data-design=indigo-graphite] .ig-rings :is(.eyebrow,p:not(.eyebrow)){color:#e4e9ec!important}
+
+/* Complete native subpages: neutral surfaces, gold and chrome accents. */
+:root[data-theme=light][data-material=metal] .page-hero{background:var(--im-brush),var(--ig-gradient);border-bottom:1px solid var(--im-rule)}
+:root[data-theme=light][data-material=metal] .page-hero h1{color:var(--im-hero-ink);font-family:var(--v-title);font-weight:400}
+:root[data-theme=light][data-material=metal] .page-hero h1>span{background:none;color:inherit}
+:root[data-theme=light][data-material=metal] .page-hero :is(.eyebrow,.breadcrumbs,.page-lead){color:var(--im-hero-muted)}
+:root[data-theme=light][data-design=indigo-aurum] .page-hero :is(h1,.page-lead){text-align:left;margin-left:0}
+:root[data-theme=light][data-material=metal] :is(.offer-card,.blog-card,.contact-card,.detail-card,.price-list-panel){background:#fff;border-color:var(--v-line);box-shadow:0 5px 17px #3a454b05}
+:root[data-theme=light][data-material=metal] :is(.buyback-form,.contact-map-frame,.article-toc,.hours-card,.address-card,.page-contact-strip){background:var(--im-brush),var(--v-wash);border-color:#c2c8c9}
+:root[data-theme=light][data-material=metal] :is(.contact-glyph,.map-marker,.service-number,.detail-number){color:var(--v-metal)}
+:root[data-theme=light][data-material=metal] .reviews-page .google-card{background:var(--v-wash);border-color:#b39d6c}
+:root[data-theme=light][data-material=metal] .price-table th{color:#53616a;background:#edf0ef}
+:root[data-theme=light][data-material=metal] .price-table .is-selected button{background:var(--v-button);color:#3e3a2c;border-color:#b29c67}
+:root[data-theme=light][data-material=metal] .map-placeholder{background:linear-gradient(90deg,#ffffff70 1px,transparent 1px),linear-gradient(#ffffff70 1px,transparent 1px),var(--v-wash);background-size:35px 35px,35px 35px,auto}
+:root[data-theme=light][data-material=metal] :is(input[type=number],input[type=search],select,.segmented button,.blog-categories button,.quick-amounts button){background:#fff;border-color:#bac4ca;color:var(--v-ink)}
+:root[data-theme=light][data-material=metal] :is(.period-button>input:checked+span,.segmented button[aria-pressed=true],.blog-categories button[aria-pressed=true]){background:var(--v-button);border-color:#b39d65;color:#3f3826;box-shadow:inset 0 1px #fff}
+:root[data-theme=light][data-material=metal] .full-loan-calculator{background:#fff;border-color:var(--v-line);box-shadow:0 5px 0 #d8dedf60}
+:root[data-theme=light][data-material=metal] .full-loan-calculator .loan-breakdown{background:var(--im-brush),var(--im-action-chrome);border:1px solid #b7c2c9;box-shadow:inset 0 2px #c5ad70}
+:root[data-theme=light][data-material=metal] .full-loan-calculator .loan-breakdown :is(.loan-total,.loan-result-lines strong,.loan-result-lines>div,.loan-total-label){color:#3f4a52}
+:root[data-theme=light][data-material=metal] .service-detail{background:linear-gradient(115deg,#fff,var(--v-soft));border-color:var(--v-line)}
+:root[data-theme=light][data-material=metal] .service-detail:nth-child(even){background:linear-gradient(115deg,var(--v-soft),#fff)}
+:root[data-theme=light][data-material=metal] .full-footer{background:var(--im-brush),var(--v-wash);border-top:2px solid transparent;border-image:var(--im-gold) 1;color:var(--v-ink)}
+:root[data-theme=light][data-material=metal] .full-footer .brand{color:var(--v-ink)}
+:root[data-theme=light][data-material=metal] .full-footer .footer-grid>div:not(.footer-identity)>a{color:var(--v-muted)}
+:root[data-theme=light][data-material=metal] .full-footer .footer-grid>div:not(.footer-identity)>h2{color:var(--v-ink)}
+:root[data-theme=light][data-material=metal] .full-footer.full-footer :is(.footer-identity>p,.footer-bottom){color:var(--v-muted);border-color:var(--v-line)}
+:root[data-theme=light][data-design=indigo-graphite] .full-footer{background:var(--im-brush),var(--ig-gradient);color:#fff}
+:root[data-theme=light][data-design=indigo-graphite] .full-footer :is(.brand,.footer-grid>div:not(.footer-identity)>h2){color:#fff}
+:root[data-theme=light][data-design=indigo-graphite] .full-footer .footer-grid>div:not(.footer-identity)>a{color:#e0e6ea}
+:root[data-theme=light][data-design=indigo-graphite] .full-footer.full-footer :is(.footer-identity>p,.footer-bottom){color:#d5dde3;border-color:#ffffff30}
+
+@media(hover:hover){:root[data-theme=light][data-material=metal] .btn:hover:before{left:120%}}
+@media(max-width:1100px){
+ :root[data-theme=light][data-design=indigo-aurum] .ig-headline{font-size:84px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows>a{padding:24px 23px 42px;min-height:270px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>strong{font-size:31px}
+ :root[data-theme=light][data-design=indigo-platinum] .ig-rows>a{padding-inline:18px}
+}
+@media(max-width:900px){
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows{gap:12px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows>a{padding:21px 18px 40px;min-height:300px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-headline{font-size:76px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rings h2{font-size:43px}
+}
+@media(max-width:700px){
+ :root[data-theme=light][data-material=metal] .ig-panorama{padding:5px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-heading{gap:0}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-headline{font-size:clamp(48px,12.5vw,71px);line-height:1.06}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-section-heading>h2{font-size:43px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows{grid-template-columns:1fr;gap:15px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows>a{min-height:0;padding:24px 25px 38px;gap:17px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>strong{font-size:33px}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rows>a>p{margin-top:0}
+ :root[data-theme=light][data-design=indigo-aurum] .ig-rings h2{font-size:40px}
+ :root[data-theme=light][data-design=indigo-platinum] .ig-panorama{padding:5px}
+ :root[data-theme=light][data-design=indigo-platinum] .ig-rows>a{padding:24px 14px;grid-template-columns:29px 1fr 22px;gap:10px 12px}
+ :root[data-theme=light][data-design=indigo-platinum] .ig-rows>a>span{min-height:29px;font-size:11px}
+ :root[data-theme=light][data-design=indigo-graphite] .ig-heading{gap:0}
+ :root[data-theme=light][data-design=indigo-graphite] .ig-headline{font-size:clamp(35px,9.5vw,56px);line-height:1.13}
+ :root[data-theme=light][data-design=indigo-graphite] .ig-rows>a{padding:24px 16px;grid-template-columns:30px 1fr 22px;gap:10px 12px}
+ :root[data-theme=light][data-design=indigo-graphite] .ig-rows>a>span{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){:root[data-theme=light][data-material=metal] .btn:before{display:none;transition:none}}

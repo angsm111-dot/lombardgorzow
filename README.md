@@ -259,7 +259,7 @@ Przeszukano oficjalny ThemeForest.net i otwarto karty Bulkit, Nosic, City Listin
 Ponownie sprawdzono pięć szerokości, interakcje, dialogi, schowek i wyszukiwarkę; dodatkowo zweryfikowano cztery prawdziwe linki w telefonie wersji 48. Podgląd wizualny zestawienia: `/tmp/themeforest-five-overview.jpg`; poszczególne zrzuty: `/tmp/sezam-studio-{44..48}-{390,1440}.png`.
 
 
-## Podgląd AURA — dwanaście projektów
+## Podgląd AURA — piętnaście projektów
 
 `public/aura/` to niezależny statyczny podgląd strony Lombard SEZAM z projektu `gorzowlombard`, przygotowany 1 grudnia 2026. Strona główna porównania pozwala przełączać AURĘ, AURĘ+, Aurevię, Indygo z gradientami, Perłę, Minerał, Jedwab, ciemną AURĘ oraz dodatkowe AURA Indygo i AURA+ Indygo. Dwa nowe warianty zachowują układy AURY i AURY+, z gradientami turkusu, niebieskiego i fioletu w kolorystyce Indygo. Do porównania dodano również AURĘ Carrara i AURĘ+ Statuario: biało-szary marmur, złote i srebrne detale, dekoracyjne narożniki i szeryfowa typografia. W AURZE Indygo oraz Carrarze główne zdjęcie przedstawia wygenerowaną kompozycję ilustracyjną złotej sztabki, monety z liściem klonu i marmuru. Każdy projekt ma 18 osobnych dokumentów HTML.
 
@@ -268,3 +268,5 @@ GitHub Pages publikuje go w podkatalogu `/lombardgorzow/aura/`. Po wdrożeniu wo
 Eksport powstaje w repozytorium projektu poleceniem `python3 scripts/build_preview_gallery.py --base-path /lombardgorzow/aura/ --output release/github-gallery/lombardgorzow/aura`. Do tego repozytorium kopiowane są wyłącznie wygenerowane pliki z tego katalogu.
 
 W wariancie **Indygo** (`design=indigo`) główny kadr pokazuje teraz dwie sztabki, trzy monety i różne złote wyroby: pierścionki, bransoletkę, naszyjnik i kolczyki na marmurze. Zdjęcie pozostaje kolorowe, a ramka uwzględnia całą kompozycję na komputerze i telefonie. Właściciel wyraźnie wskazał Indygo, oddzielnie od AURY Indygo.
+
+Kolejne trzy wersje oparte na Indygo: **Indygo Aurum**, **Indygo Platinum** i **Indygo Graphite**. Stonowane gradienty jednej rodziny barw, złote i chromowane powierzchnie, odbicia w ramach i przyciskach, różne opracowania typografii i usług. Każda wersja ma 18 osobnych dokumentów; fotografia różnych złotych wyrobów pozostaje kolorowa. Graphite ma stalowy nagłówek i jasne powierzchnie treści oraz formularzy.
