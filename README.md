@@ -275,3 +275,8 @@ Kolejne trzy wersje oparte na Indygo: **Indygo Aurum**, **Indygo Platinum** i **
 ### Pięć nowych stron głównych SEZAM
 
 W [panelu AURY](https://angsm111-dot.github.io/lombardgorzow/aura/?design=mosaic) dodano pięć osobnych indexów: Eclipse, Mosaic, Cobalt, Velvet i Jade. Różnią się kompozycją, kolorami i sposobem wyboru usług. Dotychczasowych 15 pełnych projektów pozostaje dostępnych. Nowe menu kieruje do istniejących podstron Indygo; kolejnych podstron nie powielano.
+
+
+### Indygo Fusion
+
+W panelu AURY jest dodatkowa [strona główna Indygo Fusion](https://angsm111-dot.github.io/lombardgorzow/aura/?design=indigo-fusion): połączenie Indygo i AURY+ Indygo, szerokiego zdjęcia złota, turkusowo-fioletowych gradientów oraz trzech wyborów usług. Menu kieruje do istniejących podstron Indygo.
