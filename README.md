@@ -266,3 +266,5 @@ Ponownie sprawdzono pięć szerokości, interakcje, dialogi, schowek i wyszukiwa
 GitHub Pages publikuje go w podkatalogu `/lombardgorzow/aura/`. Po wdrożeniu workflow sprawdza bez logowania prawidłowe wydanie i sumy kontrolne wszystkich publicznych dokumentów, stylów, skryptów i zdjęć. Bez PHP i serwerowej autoryzacji OLX: katalog jest datowaną kopią ze źródła SEZAMU. Cennik korzysta z istniejącego publicznego API; błąd lub nieaktualne dane ukrywają ceny.
 
 Eksport powstaje w repozytorium projektu poleceniem `python3 scripts/build_preview_gallery.py --base-path /lombardgorzow/aura/ --output release/github-gallery/lombardgorzow/aura`. Do tego repozytorium kopiowane są wyłącznie wygenerowane pliki z tego katalogu.
+
+W wariancie **Indygo** (`design=indigo`) główny kadr pokazuje teraz dwie sztabki, trzy monety i różne złote wyroby: pierścionki, bransoletkę, naszyjnik i kolczyki na marmurze. Zdjęcie pozostaje kolorowe, a ramka uwzględnia całą kompozycję na komputerze i telefonie. Właściciel wyraźnie wskazał Indygo, oddzielnie od AURY Indygo.
