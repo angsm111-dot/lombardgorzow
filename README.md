@@ -282,3 +282,8 @@ W [panelu AURY](https://angsm111-dot.github.io/lombardgorzow/aura/?design=mosaic
 W panelu AURY jest dodatkowa [strona główna Indygo Fusion](https://angsm111-dot.github.io/lombardgorzow/aura/?design=indigo-fusion): połączenie Indygo i AURY+ Indygo, oprawionego zdjęcia na komputerze, panoramy na telefonie, turkusowo-fioletowych gradientów i trzech wyborów usług. Menu kieruje do istniejących podstron Indygo.
 
 Aktualny układ Indygo Fusion: góra na wzór AURY Indygo na komputerze, następnie trzy kafelki usług i sekcja „Wybierz swój kierunek”. Mobilna panorama zachowuje dotychczasowy rozmiar i układ.
+
+
+### Fusion 2
+
+[Nowa wersja Fusion 2](https://angsm111-dot.github.io/lombardgorzow/aura/?design=indigo-fusion-2) zachowuje górę Fusion, a niżej pokazuje jedną większą prezentację obrączek, listę artykułów i kontrastowy panel usług. Usunięto z dolnej sekcji powtórki skupu, kalkulatora i katalogu. Pierwszy Fusion nadal jest dostępny.
