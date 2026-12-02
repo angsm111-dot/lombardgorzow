@@ -270,3 +270,8 @@ Eksport powstaje w repozytorium projektu poleceniem `python3 scripts/build_previ
 W wariancie **Indygo** (`design=indigo`) główny kadr pokazuje teraz dwie sztabki, trzy monety i różne złote wyroby: pierścionki, bransoletkę, naszyjnik i kolczyki na marmurze. Zdjęcie pozostaje kolorowe, a ramka uwzględnia całą kompozycję na komputerze i telefonie. Właściciel wyraźnie wskazał Indygo, oddzielnie od AURY Indygo.
 
 Kolejne trzy wersje oparte na Indygo: **Indygo Aurum**, **Indygo Platinum** i **Indygo Graphite**. Stonowane gradienty jednej rodziny barw, złote i chromowane powierzchnie, odbicia w ramach i przyciskach, różne opracowania typografii i usług. Każda wersja ma 18 osobnych dokumentów; fotografia różnych złotych wyrobów pozostaje kolorowa. Graphite ma stalowy nagłówek i jasne powierzchnie treści oraz formularzy.
+
+
+### Pięć nowych stron głównych SEZAM
+
+W [panelu AURY](https://angsm111-dot.github.io/lombardgorzow/aura/?design=mosaic) dodano pięć osobnych indexów: Eclipse, Mosaic, Cobalt, Velvet i Jade. Różnią się kompozycją, kolorami i sposobem wyboru usług. Dotychczasowych 15 pełnych projektów pozostaje dostępnych. Nowe menu kieruje do istniejących podstron Indygo; kolejnych podstron nie powielano.
