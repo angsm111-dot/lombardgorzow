@@ -1,6 +1,8 @@
 name: Synchronizuj publiczny katalog SEZAM
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23,53 * * * *'
 permissions:
   contents: write
   actions: write
