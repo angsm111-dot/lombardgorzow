@@ -105,4 +105,8 @@ if __name__=='__main__':
         # Never log response bodies or authentication material.
         from urllib.error import HTTPError
         code=f'http_{error.code}' if isinstance(error,HTTPError) else str(error) if isinstance(error,ValueError) and re.fullmatch('[a-z_]+',str(error)) else 'source_unavailable'
+        # Also expose the sanitized reason through the Actions Checks API.
+        # Some environments cannot download the separate Actions log archive.
+        import os
+        if os.environ.get('GITHUB_ACTIONS')=='true':print(f'::error title=Katalog SEZAM::Nie zaktualizowano katalogu: {code}')
         print(json.dumps({'status':'not_updated','reason':code}));raise SystemExit(1)
