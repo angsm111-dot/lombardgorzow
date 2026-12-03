@@ -47,8 +47,13 @@ def listing(body):
     links=[]
     for row in rows:
         values=row.xpath('./a/@href')
-        if len(values)!=1 or not re.fullmatch(r'/na-sprzedaz/[a-z0-9-]+/',values[0]):raise ValueError('invalid_product_link')
-        links.append(urljoin(SOURCE,values[0]))
+        if len(values)!=1:raise ValueError('invalid_product_link')
+        address=urljoin(SOURCE,values[0]);parsed=urlsplit(address)
+        if (parsed.scheme!='https' or parsed.netloc!='sezam.com.pl' or parsed.fragment
+                or not re.fullmatch(r'/na-sprzedaz/[a-z0-9-]+/',parsed.path)
+                or parsed.query and not re.fullmatch(r'v=[a-f0-9]{12,64}',parsed.query)):
+            raise ValueError('invalid_product_link')
+        links.append(address)
     if len(set(links))!=len(links):raise ValueError('duplicate_product_link')
     return checked,links
 
@@ -60,7 +65,9 @@ def product(body,address):
     if len(candidates)!=1:raise ValueError('missing_product_data')
     p=candidates[0];offer=p.get('offers',{});title=p.get('name');identifier=p.get('sku')
     if not isinstance(title,str) or not title or len(title)>1000 or not isinstance(identifier,str) or not re.fullmatch('ID[a-z0-9]+',identifier,re.I):raise ValueError('invalid_product')
-    if offer.get('url')!=address or offer.get('priceCurrency')!='PLN':raise ValueError('invalid_product_offer')
+    # SEZAM versions its public links with ?v=<catalogue hash>; JSON-LD uses
+    # the stable canonical URL. Keep the version on the request, not identity.
+    if offer.get('url')!=address.split('?',1)[0] or offer.get('priceCurrency')!='PLN':raise ValueError('invalid_product_offer')
     price=float(offer['price'])
     if not 0<price<=1000000000:raise ValueError('invalid_price')
     links=[v for v in tree.xpath('//a/@href') if urlsplit(v).hostname=='www.olx.pl' and urlsplit(v).scheme=='https' and '/oferta/' in urlsplit(v).path and not urlsplit(v).username and not urlsplit(v).password]
