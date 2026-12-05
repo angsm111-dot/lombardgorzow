@@ -1,0 +1,31 @@
+name: Publish direct Obrączki links to JDM
+
+on:
+  push:
+    branches: [deploy/blog-overlay-unique-covers]
+    paths:
+      - deploy-ring-links.py
+      - .github/workflows/deploy-ring-links.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jdm-blog-overlay
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python deploy-ring-links.py --check
+      - run: python -m pip install --disable-pip-version-check paramiko==3.5.1
+      - name: Publish only direct ring links in existing HTML
+        env:
+          JDM_PASSWORD: ${{ secrets.JDM_PASSWORD }}
+        run: python deploy-ring-links.py --publish
