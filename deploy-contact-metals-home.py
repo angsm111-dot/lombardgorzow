@@ -39,6 +39,74 @@ CONTACT_MAP = """
 </section>
 """
 
+import re
+import xml.etree.ElementTree as ET
+
+NAV = '<style id="sezam-metal-menu">@media(min-width:1121px){#main-nav>a{font-size:calc(1em + 2px)}}</style>'
+HERO = """<style id="sezam-hero-actions-finish">
+.page-home-calculator .welcome-copy>a.welcome-button,
+.page-home-calculator .hero-actions>a.hero-loan-button{
+ background:linear-gradient(112deg,#f1e4ca,#fffaf0 46%,#eee0c4);
+ color:#49361d;border:1px solid #cbb491;box-shadow:inset 0 1px #fff
+}
+.page-home-calculator .welcome-copy>a.welcome-button{
+ display:inline-flex;align-items:center;min-height:43px;padding:8px 14px;border-radius:9px;font-weight:600;text-align:center
+}
+.page-home-calculator .hero-actions>a.hero-gold-button{
+ background:linear-gradient(112deg,#c8a05b,#f3e0af 48%,#cda765);
+ color:#403018;border:1px solid #ae884b;box-shadow:inset 0 1px #fff8
+}
+.page-home-calculator .welcome-copy>a.welcome-button:hover,
+.page-home-calculator .hero-actions>a:is(.hero-loan-button,.hero-gold-button):hover{filter:brightness(.96)}
+</style>"""
+METALS = """<style id="sezam-cool-metals">
+.gold-pricing{--cool-metal:linear-gradient(115deg,#d3d9dc,#fafcfd 46%,#dce2e5)}
+.gold-pricing[data-metal="platinum"]{--cool-metal:linear-gradient(115deg,#cbd3da,#f7f9fc 46%,#d8e0e6)}
+.gold-pricing[data-metal="palladium"]{--cool-metal:linear-gradient(115deg,#bfcbce,#f3f7f8 46%,#d0dbde)}
+.gold-pricing .price-metal-tabs button:not([data-price-metal="gold"]),
+.gold-pricing:not([data-metal="gold"]) .price-tabs button{
+ background:var(--cool-metal);color:#44535c;border-color:#a9b5bc;box-shadow:inset 0 1px #fff
+}
+.gold-pricing .price-metal-tabs button:not([data-price-metal="gold"])[aria-pressed="true"],
+.gold-pricing:not([data-metal="gold"]) .price-tabs button[aria-selected="true"]{
+ background:var(--cool-metal);color:#293a43;border-color:#728891;box-shadow:inset 0 1px #fff,inset 0 -3px #899ca5
+}
+body .gold-pricing:not([data-metal="gold"]) .price-actions .price-call{
+ background:var(--cool-metal);color:#293a43;border-color:#84949d
+}
+.gold-pricing :is(.price-metal-tabs,.price-tabs) button:not([data-price-metal="gold"]):focus-visible{
+ outline:2px solid #627b89;outline-offset:3px
+}
+</style>"""
+
+def refine_page(name, page):
+    if 'id="main-nav"' not in page:
+        return page
+    page = re.sub(r'(<a\b[^>]*\bhref="/cennik-zlota/"[^>]*>)Cennik złota(?=</a>)',
+                  r'\g<1>Cennik skupu metali', page)
+    if 'id="sezam-metal-menu"' not in page:
+        page = replace_one('</head>', NAV + '</head>', page)
+    if name == 'index.html' and 'id="sezam-hero-actions-finish"' not in page:
+        page = replace_one(r'<strong>Dobry początek w SEZAMIE\.</strong><a href="/kalkulator/">',
+                           '<strong>Najniższe opłaty w Gorzowie</strong><a class="welcome-button" href="/kalkulator/">', page)
+        page = replace_one(r'<span>za 30 dni</span></div>\s*<div class="welcome-copy">',
+                           '<span>na 30 dni</span></div>\n  <div class="welcome-copy">', page)
+        page = replace_one(r'<a class="btn btn-blue" href="/kalkulator/">Sprawdź koszt pożyczki',
+                           '<a class="btn hero-loan-button" href="/kalkulator/">Sprawdź koszt pożyczki', page)
+        page = replace_one(r'<a class="btn btn-white" href="/cennik-zlota/">Zobacz cennik skupu złota',
+                           '<a class="btn hero-gold-button" href="/cennik-zlota/">Zobacz cennik skupu złota', page)
+        page = replace_one('</head>', HERO + '</head>', page)
+    if name == 'cennik-zlota/index.html' and 'id="sezam-cool-metals"' not in page:
+        page = replace_one('</head>', METALS + '</head>', page)
+    return page
+
+def nav_targets(sitemap):
+    for loc in ET.fromstring(sitemap).findall('.//{*}loc'):
+        match = re.fullmatch(r'https://lombardgorzow\.com/((?:[a-z0-9-]+/){1,2})', loc.text or '')
+        if match and not match[1].startswith('na-sprzedaz/'):
+            yield match[1] + 'index.html'
+
+
 def prepare(originals):
     home, contact, prices = (originals[name].decode('utf-8') for name in TARGETS[:3])
     if 'id="sezam-hero-readable"' not in home:
@@ -70,7 +138,10 @@ def prepare(originals):
 @media(max-width:480px){.gold-pricing .price-metal-tabs button{min-width:0;padding:10px 6px;gap:5px}}
 </style></head>''', prices)
     js = Path('deploy/prices-four-metals.js').read_bytes()
-    return dict(zip(TARGETS, [home.encode(), contact.encode(), prices.encode(), js]))
+    pages = dict(zip(TARGETS, [home.encode(), contact.encode(), prices.encode(), js]))
+    pages.update({name: data for name, data in originals.items() if name not in pages and data is not None})
+    return {name: refine_page(name, data.decode()).encode() if name.endswith('.html') else data
+            for name, data in pages.items()}
 
 def publish():
     import paramiko
@@ -78,7 +149,7 @@ def publish():
     run = os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
     if not re.fullmatch(r'\d+-\d+', run):
         raise ValueError('Invalid run identifier')
-    stage = PRIVATE + '/contact-metals-home-' + run
+    stage = PRIVATE + '/menu-hero-metals-' + run
     client = paramiko.SSHClient()
     client.load_host_keys('deploy/jdm_known_hosts_web13')
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
@@ -92,13 +163,18 @@ def publish():
         with client.open_sftp() as sftp:
             originals = {name: None if absent(sftp, PUBLIC + '/' + name) else read(sftp, PUBLIC + '/' + name)
                          for name in TARGETS}
+            sitemap = read(sftp, PUBLIC + '/sitemap.xml')
+            extra = dict.fromkeys(['assets/sales-template.html', *nav_targets(sitemap)])
+            for name in extra.keys() - originals.keys():
+                if not absent(sftp, PUBLIC + '/' + name):
+                    originals[name] = read(sftp, PUBLIC + '/' + name)
             prepared = prepare(originals)
             sftp.mkdir(stage, 0o700)
             paths = {}
             published = []
             try:
                 # The pricing page references the new asset, so publish the asset first.
-                for i, name in enumerate(reversed(TARGETS)):
+                for i, name in enumerate(reversed(prepared)):
                     if prepared[name] == originals[name]:
                         continue
                     backup = f'{stage}/before-{i}'
