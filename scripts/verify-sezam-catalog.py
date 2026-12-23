@@ -19,7 +19,7 @@ def read(name):
         return response.read(5000000)
 if read('catalog.json')!=expected:raise ValueError('Published catalogue does not match this export')
 def verify(item):
-    name=item['image']
-    if name and hashlib.sha256(read(name)).hexdigest()!=Path(name).stem:raise ValueError('Published image does not match: '+item['id'])
+    for name in item.get('images', [item['image']]):
+        if name and hashlib.sha256(read(name)).hexdigest()!=Path(name).stem:raise ValueError('Published image does not match: '+item['id'])
 with ThreadPoolExecutor(max_workers=4) as executor:list(executor.map(verify,data['items']))
 print('Verified SEZAM catalogue:',len(data['items']),'offers and product images; source date',data['checked_on'])

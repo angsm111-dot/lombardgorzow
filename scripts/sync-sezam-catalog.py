@@ -5,6 +5,7 @@ leaves the previous export intact. Run on the website's scheduled publishing hos
 """
 from __future__ import annotations
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import hashlib
 from io import BytesIO
@@ -72,13 +73,19 @@ def product(body,address):
     if not 0<price<=1000000000:raise ValueError('invalid_price')
     links=[v for v in tree.xpath('//a/@href') if urlsplit(v).hostname=='www.olx.pl' and urlsplit(v).scheme=='https' and '/oferta/' in urlsplit(v).path and not urlsplit(v).username and not urlsplit(v).password]
     if not links:raise ValueError('missing_olx_link')
-    images=p.get('image');image=images[0] if isinstance(images,list) and images else images
-    if not isinstance(image,str) or not re.fullmatch(r'https://sezam\.com\.pl/assets/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)',image):raise ValueError('invalid_product_image')
+    images = p.get('image')
+    if isinstance(images, str):
+        images = [images]
+    if not isinstance(images, list) or not 1 <= len(images) <= 30:
+        raise ValueError('invalid_gallery')
+    for image in images:
+        if not isinstance(image,str) or not re.fullmatch(r'https://sezam\.com\.pl/assets/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)',image):
+            raise ValueError('invalid_product_image')
     categories=tree.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," catalog-product ")]/preceding-sibling::p[1]/a[last()]/text()')
     category=categories[0].strip() if categories else 'Przedmioty SEZAM'
     until=offer.get('priceValidUntil')
     if until is not None:datetime.strptime(until,'%Y-%m-%d')
-    return {'id':identifier,'title':title,'description':str(p.get('description','')),'category':category,'url':links[0],'image':image,'price':price,'price_valid_until':until}
+    return {'id':identifier,'title':title,'description':str(p.get('description','')),'category':category,'url':links[0],'image':images[0],'images':images,'price':price,'price_valid_until':until}
 
 def sync(output,fetch=read):
     checked,links=listing(fetch(SOURCE));today=datetime.now(ZoneInfo('Europe/Warsaw')).date().isoformat()
@@ -87,12 +94,29 @@ def sync(output,fetch=read):
     for address in links:
         item=product(fetch(address),address)
         if item['id'] in ids:raise ValueError('duplicate_product_id')
-        ids.add(item['id']);raw=fetch(item['image'],12000000)
+        ids.add(item['id'])
+        items.append(item)
+
+    def convert(url):
+        raw = fetch(url, 12000000)
         with Image.open(BytesIO(raw)) as original:
-            if original.width*original.height>60000000:raise ValueError('image_too_large')
-            picture=ImageOps.exif_transpose(original).convert('RGB');picture.thumbnail((640,640))
-            target=BytesIO();picture.save(target,'WEBP',quality=72,method=6);data=target.getvalue()
-        name='images/'+hashlib.sha256(data).hexdigest()+'.webp';images[name]=data;item['image']=name;items.append(item)
+            if original.width * original.height > 60000000:
+                raise ValueError('image_too_large')
+            picture = ImageOps.exif_transpose(original).convert('RGB')
+            picture.thumbnail((640, 640))
+            target = BytesIO()
+            picture.save(target, 'WEBP', quality=72, method=6)
+            data = target.getvalue()
+        return 'images/' + hashlib.sha256(data).hexdigest() + '.webp', data
+
+    urls = dict.fromkeys(url for item in items for url in item['images'])
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for url, (name, data) in zip(urls, pool.map(convert, urls)):
+            images[name] = data
+            urls[url] = name
+    for item in items:
+        item['images'] = list(dict.fromkeys(urls[url] for url in item['images']))
+        item['image'] = item['images'][0]
     state={'source':'sezam.com.pl','status':'ready' if checked==today else 'stale','checked_on':checked,'updated_at':datetime.now(ZoneInfo('UTC')).isoformat(),'items':items}
     # No writes until every listing, offer and image has been checked.
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
