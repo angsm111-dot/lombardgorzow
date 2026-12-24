@@ -1,4 +1,4 @@
-"""Update only approved Obrączki anchor destinations on the live JDM site."""
+"""Update only the mobile Obrączki label on the live JDM site."""
 
 from contextlib import ExitStack
 import importlib.util
@@ -16,14 +16,26 @@ jdm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(jdm)
 
 DESTINATION = b'https://obraczkigorzow.pl/'
-ANCHOR = re.compile(rb'<a(?=\s)[^>]*>', re.I)
-DESTINATION_ATTRIBUTE = re.compile(rb'''(\bhref\s*=\s*)(["'])(?:/obraczki/(?:\?v=[a-f0-9]{12})?|https://(?:www\.)?obraczkigorzow\.pl/beta/?)\2''', re.I)
+NAV = re.compile(rb'<nav\b[^>]*\bid="main-nav"[^>]*>.*?</nav>', re.I | re.S)
+RING = re.compile(rb'<a\b[^>]*href="' + re.escape(DESTINATION) + rb'"[^>]*>.*?</a>', re.I | re.S)
+CAPTION = '<span class="ring-mobile-caption"> – ponad 80 wzorów</span>'.encode()
+STYLE = b'<style id="ring-mobile-style">#main-nav .ring-mobile-caption{display:none}@media(max-width:1120px){#main-nav .ring-mobile-caption{display:inline}}</style>'
 CATALOG_TEMPLATE = 'assets/sales-template.html'
 
 
 def rewrite(data):
-    return ANCHOR.sub(lambda tag: DESTINATION_ATTRIBUTE.sub(
-        lambda href: href[1] + href[2] + DESTINATION + href[2], tag[0]), data)
+    nav = NAV.search(data)
+    if not nav:
+        return data
+    links = RING.findall(nav[0])
+    if len(links) != 1:
+        raise ValueError('Expected one ring link in the navigation')
+    if CAPTION in links[0] and STYLE in data:
+        return data
+    if b'ring-mobile-caption' in data or data.count(b'</head>') != 1:
+        raise ValueError('Unexpected mobile menu markup')
+    end = nav.start() + nav[0].index(links[0]) + len(links[0]) - len(b'</a>')
+    return (data[:end] + CAPTION + data[end:]).replace(b'</head>', STYLE + b'</head>', 1)
 
 
 def pages(data):
@@ -41,9 +53,12 @@ def pages(data):
 
 
 def self_check():
-    example = b'''<link rel="canonical" href="/obraczki/"> <a href="/obraczki/">menu</a> <a class='button' href='https://obraczkigorzow.pl/beta/'>katalog</a> <a href="/na-sprzedaz/obraczki/">filtr</a>'''
-    expected = b'''<link rel="canonical" href="/obraczki/"> <a href="https://obraczkigorzow.pl/">menu</a> <a class='button' href='https://obraczkigorzow.pl/'>katalog</a> <a href="/na-sprzedaz/obraczki/">filtr</a>'''
-    assert rewrite(example) == expected and rewrite(expected) == expected
+    anchor = '<a href="https://obraczkigorzow.pl/">Obrączki</a>'.encode()
+    example = b'<head></head><nav id="main-nav">' + anchor + b'</nav><footer>' + anchor + b'</footer>'
+    result = rewrite(example)
+    assert result.count(CAPTION) == 1 and CAPTION + b'</a></nav>' in result
+    assert result.replace(CAPTION, b'').replace(STYLE, b'') == example
+    assert rewrite(result) == result
     assert pages(b'<urlset><url><loc>https://lombardgorzow.com/</loc></url><url><loc>https://lombardgorzow.com/obraczki/</loc></url></urlset>') == [CATALOG_TEMPLATE, 'index.html', 'obraczki/index.html']
 
 
@@ -79,7 +94,7 @@ def publish():
                 continue  # PHP reads the separately included catalogue HTML template.
             original = jdm.read(sftp, path)
             updated = rewrite(original)
-            if name in {'index.html', 'obraczki/index.html', CATALOG_TEMPLATE} and DESTINATION not in updated:
+            if name in {'index.html', 'obraczki/index.html', CATALOG_TEMPLATE} and CAPTION not in updated:
                 raise ValueError('Expected ring navigation is missing from ' + name)
             if original != updated:
                 updates.append((path, original, updated, stat.S_IMODE(sftp.lstat(path).st_mode)))
@@ -114,7 +129,7 @@ def publish():
                 if not jdm.absent(sftp, temporary):
                     sftp.remove(temporary)
             sftp.rmdir(staging)
-        print(f'Published only Obrączki link updates in {len(updates)} HTML files.')
+        print(f'Published only mobile Obrączki captions in {len(updates)} HTML files.')
 
 
 if __name__ == '__main__':
